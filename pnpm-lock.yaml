@@ -85,8 +85,8 @@ catalogs:
       specifier: ^1.1.0
       version: 1.1.1
     '@stratakit/icons':
-      specifier: ^0.4.6
-      version: 0.4.6
+      specifier: ^1.0.0
+      version: 1.0.0
     '@stratakit/mui':
       specifier: ^1.3.0
       version: 1.3.1
@@ -295,7 +295,7 @@ importers:
         version: 1.1.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
       '@stratakit/icons':
         specifier: 'catalog:'
-        version: 0.4.6
+        version: 1.0.0
       '@stratakit/mui':
         specifier: 'catalog:'
         version: 1.3.1(@mui/material@9.5.0(@emotion/react@11.14.0(@types/react@19.2.14)(react@19.2.5))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.14)(react@19.2.5))(@types/react@19.2.14)(react@19.2.5))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(@stratakit/foundations@1.1.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
@@ -446,7 +446,7 @@ importers:
         version: 5.8.1
       '@stratakit/icons':
         specifier: 'catalog:'
-        version: 0.4.6
+        version: 1.0.0
       '@stratakit/mui':
         specifier: 'catalog:'
         version: 1.3.1(@mui/material@9.5.0(@emotion/react@11.14.0(@types/react@19.2.14)(react@19.2.5))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.14)(react@19.2.5))(@types/react@19.2.14)(react@19.2.5))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(@stratakit/foundations@1.1.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
@@ -561,7 +561,7 @@ importers:
         version: 1.1.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
       '@stratakit/icons':
         specifier: 'catalog:'
-        version: 0.4.6
+        version: 1.0.0
       '@stratakit/mui':
         specifier: 'catalog:'
         version: 1.3.1(@mui/material@9.5.0(@emotion/react@11.14.0(@types/react@19.2.14)(react@19.2.5))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.14)(react@19.2.5))(@types/react@19.2.14)(react@19.2.5))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(@stratakit/foundations@1.1.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
@@ -709,8 +709,8 @@ importers:
         specifier: ^1.1.0
         version: 1.1.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
       '@stratakit/icons':
-        specifier: ^0.4.6
-        version: 0.4.6
+        specifier: ^1.0.0
+        version: 1.0.0
       '@stratakit/mui':
         specifier: ^1.3.0
         version: 1.3.1(@mui/material@9.5.0(@emotion/react@11.14.0(@types/react@19.2.14)(react@19.2.5))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.14)(react@19.2.5))(@types/react@19.2.14)(react@19.2.5))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(@stratakit/foundations@1.1.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
@@ -3820,11 +3820,11 @@ packages:
       react-dom:
         optional: true
 
-  '@stratakit/icons@0.4.6':
-    resolution: {integrity: sha512-VFKafaYh7ixHY0L5VU8mYDQ/ovGOlAyfYiVJ97ESm2ty4ijgmn5yV1LFF1HzwJypoS+0fHBA187R5OjtpWjI5g==}
+  '@stratakit/icons@0.4.9':
+    resolution: {integrity: sha512-n+6A8X7RECByKijREFkud87Z35M/aViUYC9syLuAwJdd3vDvislxn5Y6ksZ1osQT4hqZGXVUrLvtxZ+iq9ycIg==}
 
-  '@stratakit/icons@0.4.8':
-    resolution: {integrity: sha512-OfEwS1v9apJG4v5sTqbOU41aup22wzXsreHC8muEwWmOQwEZ2pVvMg/feG1HvUF+GvIXCSb0v5F7HBz0JAhHMg==}
+  '@stratakit/icons@1.0.0':
+    resolution: {integrity: sha512-3ZCV5CYF+GjXQ8rkFFo9LgjOY/6mTDB6+AINjtyGomr3lFTxZx/UOeJYsXk5lib95sbBYXSbd2bvb0gDfdLuYA==}
 
   '@stratakit/internal-utils@0.2.1':
     resolution: {integrity: sha512-E8oDOJubxcB7Yr6zeb55PqKTvelJjsqjNHulcmOJr443wgZNvLEqEFmCUWZ7uW2xbMBRFgbVqoxdGtrkQkravQ==}
@@ -11346,9 +11346,9 @@ snapshots:
       react: 19.2.5
       react-dom: 19.2.5(react@19.2.5)
 
-  '@stratakit/icons@0.4.6': {}
+  '@stratakit/icons@0.4.9': {}
 
-  '@stratakit/icons@0.4.8': {}
+  '@stratakit/icons@1.0.0': {}
 
   '@stratakit/internal-utils@0.2.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5)':
     dependencies:
@@ -11364,7 +11364,7 @@ snapshots:
       '@emotion/styled': 11.14.1(@emotion/react@11.14.0(@types/react@19.2.14)(react@19.2.5))(@types/react@19.2.14)(react@19.2.5)
       '@mui/material': 9.5.0(@emotion/react@11.14.0(@types/react@19.2.14)(react@19.2.5))(@emotion/styled@11.14.1(@emotion/react@11.14.0(@types/react@19.2.14)(react@19.2.5))(@types/react@19.2.14)(react@19.2.5))(@types/react@19.2.14)(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
       '@stratakit/foundations': 1.1.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
-      '@stratakit/icons': 0.4.8
+      '@stratakit/icons': 0.4.9
       '@stratakit/internal-utils': 0.2.1(react-dom@19.2.5(react@19.2.5))(react@19.2.5)
       classnames: 2.5.1
       react: 19.2.5
