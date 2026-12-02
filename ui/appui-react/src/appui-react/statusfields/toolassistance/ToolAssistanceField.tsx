@@ -603,32 +603,32 @@ function InstructionSvgImage({
     case ToolAssistanceImage.OneTouchTap:
       svgImage = <SvgGestureOneFingerTap />;
       href = (importIcon) =>
-        importIcon("@stratakit/icons/gesture-one-finger-tap")
-          .svgGestureOneFingerTap;
+        importIcon("@stratakit/icons/gesture-tap-one-finger")
+          .svgGestureTapOneFinger;
       break;
     case ToolAssistanceImage.OneTouchDoubleTap:
       svgImage = <SvgGestureOneFingerTapDouble />;
       href = (importIcon) =>
-        importIcon("@stratakit/icons/gesture-one-finger-double-tap")
-          .svgGestureOneFingerDoubleTap;
+        importIcon("@stratakit/icons/gesture-double-tap-one-finger")
+          .svgGestureDoubleTapOneFinger;
       break;
     case ToolAssistanceImage.OneTouchDrag:
       svgImage = <SvgGestureOneFingerDrag />;
       href = (importIcon) =>
-        importIcon("@stratakit/icons/gesture-one-finger-drag")
-          .svgGestureOneFingerDrag;
+        importIcon("@stratakit/icons/gesture-drag-one-finger")
+          .svgGestureDragOneFinger;
       break;
     case ToolAssistanceImage.TwoTouchTap:
       svgImage = <SvgGestureTwoFingerTap />;
       href = (importIcon) =>
-        importIcon("@stratakit/icons/gesture-two-finger-tap")
-          .svgGestureTwoFingerTap;
+        importIcon("@stratakit/icons/gesture-tap-two-finger")
+          .svgGestureTapTwoFinger;
       break;
     case ToolAssistanceImage.TwoTouchDrag:
       svgImage = <SvgGestureTwoFingerDrag />;
       href = (importIcon) =>
-        importIcon("@stratakit/icons/gesture-two-finger-drag")
-          .svgGestureTwoFingerDrag;
+        importIcon("@stratakit/icons/gesture-drag-two-finger")
+          .svgGestureDragTwoFinger;
       break;
     case ToolAssistanceImage.TwoTouchPinch:
       svgImage = <SvgGesturePinch />;

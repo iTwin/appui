@@ -186,9 +186,9 @@ export const webFontToStrataKitIcon: {
   // "icon-coating-system-concrete": undefined,
   // "icon-coating-system-steelwork": undefined,
   "icon-collapse-all": (importIcon) =>
-    importIcon("@stratakit/icons/collapse-rows-all").svgCollapseRowsAll,
+    importIcon("@stratakit/icons/rows-collapse-all").svgRowsCollapseAll,
   "icon-collapse": (importIcon) =>
-    importIcon("@stratakit/icons/collapse-rows").svgCollapseRows,
+    importIcon("@stratakit/icons/rows-collapse").svgRowsCollapse,
   // "icon-comments-add": undefined,
   // "icon-comments": undefined,
   "icon-compare": (importIcon) =>
@@ -278,9 +278,9 @@ export const webFontToStrataKitIcon: {
   "icon-email": (importIcon) => importIcon("@stratakit/icons/email").svgEmail,
   "icon-exit": (importIcon) => importIcon("@stratakit/icons/exit").svgExit,
   "icon-expand-all": (importIcon) =>
-    importIcon("@stratakit/icons/expand-rows-all").svgExpandRowsAll,
+    importIcon("@stratakit/icons/rows-expand-all").svgRowsExpandAll,
   "icon-expand": (importIcon) =>
-    importIcon("@stratakit/icons/expand-rows").svgExpandRows,
+    importIcon("@stratakit/icons/rows-expand").svgRowsExpand,
   "icon-export": (importIcon) =>
     importIcon("@stratakit/icons/export").svgExport,
   // "icon-external-apps": undefined,
@@ -372,24 +372,24 @@ export const webFontToStrataKitIcon: {
   "icon-function": (importIcon) =>
     importIcon("@stratakit/icons/function").svgFunction,
   "icon-gesture-one-finger-drag": (importIcon) =>
-    importIcon("@stratakit/icons/gesture-one-finger-drag")
-      .svgGestureOneFingerDrag,
+    importIcon("@stratakit/icons/gesture-drag-one-finger")
+      .svgGestureDragOneFinger,
   "icon-gesture-one-finger-tap-double": (importIcon) =>
-    importIcon("@stratakit/icons/gesture-one-finger-double-tap")
-      .svgGestureOneFingerDoubleTap,
+    importIcon("@stratakit/icons/gesture-double-tap-one-finger")
+      .svgGestureDoubleTapOneFinger,
   "icon-gesture-one-finger-tap": (importIcon) =>
-    importIcon("@stratakit/icons/gesture-one-finger-tap")
-      .svgGestureOneFingerTap,
+    importIcon("@stratakit/icons/gesture-tap-one-finger")
+      .svgGestureTapOneFinger,
   "icon-gesture-pinch": (importIcon) =>
     importIcon("@stratakit/icons/gesture-pinch").svgGesturePinch,
   "icon-gesture-touch": (importIcon) =>
     importIcon("@stratakit/icons/gesture-touch").svgGestureTouch,
   "icon-gesture-two-finger-drag": (importIcon) =>
-    importIcon("@stratakit/icons/gesture-two-finger-drag")
-      .svgGestureTwoFingerDrag,
+    importIcon("@stratakit/icons/gesture-drag-two-finger")
+      .svgGestureDragTwoFinger,
   "icon-gesture-two-finger-tap": (importIcon) =>
-    importIcon("@stratakit/icons/gesture-two-finger-tap")
-      .svgGestureTwoFingerTap,
+    importIcon("@stratakit/icons/gesture-tap-two-finger")
+      .svgGestureTapTwoFinger,
   "icon-gesture-two-finger": (importIcon) =>
     importIcon("@stratakit/icons/gesture-two-finger").svgGestureTwoFinger,
   "icon-globe": (importIcon) => importIcon("@stratakit/icons/globe").svgGlobe,
@@ -398,7 +398,7 @@ export const webFontToStrataKitIcon: {
   "icon-graph-pie-chart": (importIcon) =>
     importIcon("@stratakit/icons/chart-pie").svgChartPie,
   "icon-graph-scatter-chart": (importIcon) =>
-    importIcon("@stratakit/icons/graph-scatter-chart").svgGraphScatterChart,
+    importIcon("@stratakit/icons/chart-scatter").svgChartScatter,
   "icon-graph": (importIcon) =>
     importIcon("@stratakit/icons/chart-line").svgChartLine,
   "icon-group-ungroup": (importIcon) =>
@@ -747,11 +747,13 @@ export const webFontToStrataKitIcon: {
   "icon-snow": (importIcon) =>
     importIcon("@stratakit/icons/snowflake").svgSnowflake,
   "icon-sort-down": (importIcon) =>
-    importIcon("@stratakit/icons/sort-ascending").svgSortAscending,
+    importIcon("@stratakit/icons/sorting-ascending-alpha")
+      .svgSortingAscendingAlpha,
   "icon-sort-menu": (importIcon) =>
     importIcon("@stratakit/icons/sorting").svgSorting,
   "icon-sort-up": (importIcon) =>
-    importIcon("@stratakit/icons/sort-descending").svgSortDescending,
+    importIcon("@stratakit/icons/sorting-descending-alpha")
+      .svgSortingDescendingAlpha,
   // "icon-spaces": undefined,
   // "icon-spatial-view-apply": undefined,
   "icon-spin": (importIcon) => importIcon("@stratakit/icons/spin").svgSpin,
