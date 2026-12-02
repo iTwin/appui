@@ -39,7 +39,10 @@ export interface StrataKitIconModules {
   "@stratakit/icons/rotate-left": Record<"svgRotateLeft", string>;
   "@stratakit/icons/search": Record<"svgSearch", string>;
   "@stratakit/icons/settings": Record<"svgSettings", string>;
-  "@stratakit/icons/sort-descending": Record<"svgSortDescending", string>;
+  "@stratakit/icons/sorting-descending-alpha": Record<
+    "svgSortingDescendingAlpha",
+    string
+  >;
   "@stratakit/icons/status-error": Record<
     "svgStatusError" | "svgStatusErrorLarge",
     string

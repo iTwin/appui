@@ -346,8 +346,8 @@ export class DrawingNavigationAid extends React.Component<
                 <div className="close-icon icon">
                   <StrataKitIcon
                     href={(importIcon) =>
-                      importIcon("@stratakit/icons/sort-descending")
-                        .svgSortDescending
+                      importIcon("@stratakit/icons/sorting-descending-alpha")
+                        .svgSortingDescendingAlpha
                     }
                     iconSpec={<SvgSortUp />}
                   />

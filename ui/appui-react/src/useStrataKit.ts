@@ -56,6 +56,7 @@ import { svgCaretUp } from "@stratakit/icons/caret-up";
 import { svgChartBar } from "@stratakit/icons/chart-bar";
 import { svgChartLine } from "@stratakit/icons/chart-line";
 import { svgChartPie } from "@stratakit/icons/chart-pie";
+import { svgChartScatter } from "@stratakit/icons/chart-scatter";
 import { svgChat } from "@stratakit/icons/chat";
 import { svgCheckboxDeselect } from "@stratakit/icons/checkbox-deselect";
 import { svgCheckboxSelect } from "@stratakit/icons/checkbox-select";
@@ -72,8 +73,6 @@ import { svgCloudDownload } from "@stratakit/icons/cloud-download";
 import { svgCloudLightning } from "@stratakit/icons/cloud-lightning";
 import { svgCloudOffline } from "@stratakit/icons/cloud-offline";
 import { svgCloudUpload } from "@stratakit/icons/cloud-upload";
-import { svgCollapseRows } from "@stratakit/icons/collapse-rows";
-import { svgCollapseRowsAll } from "@stratakit/icons/collapse-rows-all";
 import { svgCompare } from "@stratakit/icons/compare";
 import { svgComputer } from "@stratakit/icons/computer";
 import { svgCrop } from "@stratakit/icons/crop";
@@ -114,8 +113,6 @@ import { svgEllipse } from "@stratakit/icons/ellipse";
 import { svgEmail } from "@stratakit/icons/email";
 import { svgEmailAt } from "@stratakit/icons/email-at";
 import { svgExit } from "@stratakit/icons/exit";
-import { svgExpandRows } from "@stratakit/icons/expand-rows";
-import { svgExpandRowsAll } from "@stratakit/icons/expand-rows-all";
 import { svgExport } from "@stratakit/icons/export";
 import { svgEyedropper } from "@stratakit/icons/eyedropper";
 import { svgEyedropperDrop } from "@stratakit/icons/eyedropper-drop";
@@ -146,18 +143,17 @@ import { svgFontUnderline } from "@stratakit/icons/font-underline";
 import { svgFrameBackward } from "@stratakit/icons/frame-backward";
 import { svgFrameForward } from "@stratakit/icons/frame-forward";
 import { svgFunction } from "@stratakit/icons/function";
-import { svgGestureOneFingerDoubleTap } from "@stratakit/icons/gesture-one-finger-double-tap";
-import { svgGestureOneFingerDrag } from "@stratakit/icons/gesture-one-finger-drag";
-import { svgGestureOneFingerTap } from "@stratakit/icons/gesture-one-finger-tap";
+import { svgGestureDoubleTapOneFinger } from "@stratakit/icons/gesture-double-tap-one-finger";
+import { svgGestureDragOneFinger } from "@stratakit/icons/gesture-drag-one-finger";
+import { svgGestureDragTwoFinger } from "@stratakit/icons/gesture-drag-two-finger";
 import { svgGesturePinch } from "@stratakit/icons/gesture-pinch";
+import { svgGestureTapOneFinger } from "@stratakit/icons/gesture-tap-one-finger";
+import { svgGestureTapTwoFinger } from "@stratakit/icons/gesture-tap-two-finger";
 import { svgGestureTouch } from "@stratakit/icons/gesture-touch";
 import { svgGestureTwoFinger } from "@stratakit/icons/gesture-two-finger";
-import { svgGestureTwoFingerDrag } from "@stratakit/icons/gesture-two-finger-drag";
-import { svgGestureTwoFingerTap } from "@stratakit/icons/gesture-two-finger-tap";
 import { svgGlobe } from "@stratakit/icons/globe";
 import { svgGoToEnd } from "@stratakit/icons/go-to-end";
 import { svgGoToStart } from "@stratakit/icons/go-to-start";
-import { svgGraphScatterChart } from "@stratakit/icons/graph-scatter-chart";
 import { svgGroup } from "@stratakit/icons/group";
 import { svgHand } from "@stratakit/icons/hand";
 import { svgHelp, svgHelpLarge } from "@stratakit/icons/help";
@@ -251,6 +247,10 @@ import { svgRoad } from "@stratakit/icons/road";
 import { svgRotateLeft } from "@stratakit/icons/rotate-left";
 import { svgRotatePoint } from "@stratakit/icons/rotate-point";
 import { svgRotateRight } from "@stratakit/icons/rotate-right";
+import { svgRowsCollapse } from "@stratakit/icons/rows-collapse";
+import { svgRowsCollapseAll } from "@stratakit/icons/rows-collapse-all";
+import { svgRowsExpand } from "@stratakit/icons/rows-expand";
+import { svgRowsExpandAll } from "@stratakit/icons/rows-expand-all";
 import { svgRule } from "@stratakit/icons/rule";
 import { svgSave } from "@stratakit/icons/save";
 import { svgSaveAs } from "@stratakit/icons/save-as";
@@ -283,9 +283,9 @@ import { svgSnapOrigin } from "@stratakit/icons/snap-origin";
 import { svgSnapPerpendicular } from "@stratakit/icons/snap-perpendicular";
 import { svgSnapTangent } from "@stratakit/icons/snap-tangent";
 import { svgSnowflake } from "@stratakit/icons/snowflake";
-import { svgSortAscending } from "@stratakit/icons/sort-ascending";
-import { svgSortDescending } from "@stratakit/icons/sort-descending";
 import { svgSorting } from "@stratakit/icons/sorting";
+import { svgSortingAscendingAlpha } from "@stratakit/icons/sorting-ascending-alpha";
+import { svgSortingDescendingAlpha } from "@stratakit/icons/sorting-descending-alpha";
 import { svgSpin } from "@stratakit/icons/spin";
 import { svgStar } from "@stratakit/icons/star";
 import { svgStatusDraft } from "@stratakit/icons/status-draft";
@@ -407,6 +407,7 @@ export function enable() {
     "@stratakit/icons/chart-bar": { svgChartBar },
     "@stratakit/icons/chart-line": { svgChartLine },
     "@stratakit/icons/chart-pie": { svgChartPie },
+    "@stratakit/icons/chart-scatter": { svgChartScatter },
     "@stratakit/icons/chat": { svgChat },
     "@stratakit/icons/checkbox-deselect": { svgCheckboxDeselect },
     "@stratakit/icons/checkbox-select": { svgCheckboxSelect },
@@ -423,8 +424,6 @@ export function enable() {
     "@stratakit/icons/cloud-offline": { svgCloudOffline },
     "@stratakit/icons/cloud-upload": { svgCloudUpload },
     "@stratakit/icons/cloud": { svgCloud },
-    "@stratakit/icons/collapse-rows-all": { svgCollapseRowsAll },
-    "@stratakit/icons/collapse-rows": { svgCollapseRows },
     "@stratakit/icons/compare": { svgCompare },
     "@stratakit/icons/computer": { svgComputer },
     "@stratakit/icons/crop": { svgCrop },
@@ -471,8 +470,6 @@ export function enable() {
     "@stratakit/icons/email-at": { svgEmailAt },
     "@stratakit/icons/email": { svgEmail },
     "@stratakit/icons/exit": { svgExit },
-    "@stratakit/icons/expand-rows-all": { svgExpandRowsAll },
-    "@stratakit/icons/expand-rows": { svgExpandRows },
     "@stratakit/icons/export": { svgExport },
     "@stratakit/icons/eyedropper-drop": { svgEyedropperDrop },
     "@stratakit/icons/eyedropper-filled": { svgEyedropperFilled },
@@ -503,20 +500,19 @@ export function enable() {
     "@stratakit/icons/frame-backward": { svgFrameBackward },
     "@stratakit/icons/frame-forward": { svgFrameForward },
     "@stratakit/icons/function": { svgFunction },
-    "@stratakit/icons/gesture-one-finger-double-tap": {
-      svgGestureOneFingerDoubleTap,
+    "@stratakit/icons/gesture-double-tap-one-finger": {
+      svgGestureDoubleTapOneFinger,
     },
-    "@stratakit/icons/gesture-one-finger-drag": { svgGestureOneFingerDrag },
-    "@stratakit/icons/gesture-one-finger-tap": { svgGestureOneFingerTap },
+    "@stratakit/icons/gesture-drag-one-finger": { svgGestureDragOneFinger },
+    "@stratakit/icons/gesture-drag-two-finger": { svgGestureDragTwoFinger },
     "@stratakit/icons/gesture-pinch": { svgGesturePinch },
+    "@stratakit/icons/gesture-tap-one-finger": { svgGestureTapOneFinger },
+    "@stratakit/icons/gesture-tap-two-finger": { svgGestureTapTwoFinger },
     "@stratakit/icons/gesture-touch": { svgGestureTouch },
-    "@stratakit/icons/gesture-two-finger-drag": { svgGestureTwoFingerDrag },
-    "@stratakit/icons/gesture-two-finger-tap": { svgGestureTwoFingerTap },
     "@stratakit/icons/gesture-two-finger": { svgGestureTwoFinger },
     "@stratakit/icons/globe": { svgGlobe },
     "@stratakit/icons/go-to-end": { svgGoToEnd },
     "@stratakit/icons/go-to-start": { svgGoToStart },
-    "@stratakit/icons/graph-scatter-chart": { svgGraphScatterChart },
     "@stratakit/icons/group": { svgGroup },
     "@stratakit/icons/hand": { svgHand },
     "@stratakit/icons/help": { svgHelp, svgHelpLarge },
@@ -612,6 +608,10 @@ export function enable() {
     "@stratakit/icons/rotate-left": { svgRotateLeft },
     "@stratakit/icons/rotate-point": { svgRotatePoint },
     "@stratakit/icons/rotate-right": { svgRotateRight },
+    "@stratakit/icons/rows-collapse-all": { svgRowsCollapseAll },
+    "@stratakit/icons/rows-collapse": { svgRowsCollapse },
+    "@stratakit/icons/rows-expand-all": { svgRowsExpandAll },
+    "@stratakit/icons/rows-expand": { svgRowsExpand },
     "@stratakit/icons/rule": { svgRule },
     "@stratakit/icons/save-as": { svgSaveAs },
     "@stratakit/icons/save-settings": { svgSaveSettings },
@@ -644,8 +644,8 @@ export function enable() {
     "@stratakit/icons/snap-perpendicular": { svgSnapPerpendicular },
     "@stratakit/icons/snap-tangent": { svgSnapTangent },
     "@stratakit/icons/snowflake": { svgSnowflake },
-    "@stratakit/icons/sort-ascending": { svgSortAscending },
-    "@stratakit/icons/sort-descending": { svgSortDescending },
+    "@stratakit/icons/sorting-ascending-alpha": { svgSortingAscendingAlpha },
+    "@stratakit/icons/sorting-descending-alpha": { svgSortingDescendingAlpha },
     "@stratakit/icons/sorting": { svgSorting },
     "@stratakit/icons/spin": { svgSpin },
     "@stratakit/icons/star": { svgStar },
