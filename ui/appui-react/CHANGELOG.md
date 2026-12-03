@@ -1,5 +1,18 @@
 # Change Log - @itwin/appui-react
 
+## 5.38.0
+
+### Minor Changes
+
+- 60b5ea9: Updated `@stratakit/icons` peer dependency to `^1.0.0`. `@stratakit/icons` 0.4.x versions are no longer supported.
+
+### Patch Changes
+
+- 8fce7b1: Fixed `widgetTabActions` preview feature causing a panel to grow to the height of its widget content instead of being constrained to the available space.
+  - @itwin/components-react@5.38.0
+  - @itwin/core-react@5.38.0
+  - @itwin/imodel-components-react@5.38.0
+
 ## 5.37.1
 
 ### Patch Changes
