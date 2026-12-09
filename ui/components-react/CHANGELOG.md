@@ -1,5 +1,13 @@
 # Change Log - @itwin/components-react
 
+## 5.38.1
+
+### Patch Changes
+
+- 071d3c5: Version-only release to configure npm trusted publishing.
+- Updated dependencies [071d3c5]
+  - @itwin/core-react@5.38.1
+
 ## 5.38.0
 
 ### Patch Changes
