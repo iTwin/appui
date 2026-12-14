@@ -37,7 +37,7 @@
     "@itwin/build-tools": "catalog:",
     "@itwin/eslint-plugin": "catalog:",
     "@types/react": "catalog:",
-    "cpx2": "^3.0.2",
+    "cpx2": "^9.1.1",
     "eslint": "catalog:",
     "eslint-config-prettier": "catalog:",
     "inversify": "^7.11.0",

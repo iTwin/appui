@@ -8,7 +8,7 @@ packages:
 catalog:
   '@bentley/icons-generic-webfont': ^1.0.34
   '@itwin/appui-abstract': ^5.8.1
-  '@itwin/build-tools': ^5.8.1
+  '@itwin/build-tools': ^5.16.1
   '@itwin/core-backend': ^5.8.1
   '@itwin/core-bentley': ^5.8.1
   '@itwin/core-common': ^5.8.1
@@ -44,10 +44,10 @@ catalog:
   lodash: ^4.18.1
   react: ^19.2.5
   react-dom: ^19.2.5
-  rimraf: ^6.1.3
-  vite: ^8.3.0
+  rimraf: ^6.1.5
+  vite: ^8.3.3
   vite-plugin-static-copy: ^4.1.1
-  vitest: ^4.1.11
+  vitest: ^4.1.12
   zustand: ^4.5.7
 
 minimumReleaseAge: 1440
@@ -58,3 +58,4 @@ onlyBuiltDependencies:
 
 patchedDependencies:
   '@changesets/assemble-release-plan': patches/@changesets__assemble-release-plan.patch
+  typedoc: patches/typedoc.patch
