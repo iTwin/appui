@@ -52,6 +52,7 @@ import type { ToolbarItems } from "./ToolbarItems.js";
 import { getActiveViewport } from "../utils/getActiveViewport.js";
 import type { ToolItemProps } from "../shared/ItemProps.js";
 import { StrataKitIcon } from "../preview/use-stratakit/StrataKitIcon.js";
+import { isSelectionTool } from "./isSelectionTool.js";
 
 /* eslint-disable @typescript-eslint/no-deprecated */
 
@@ -150,7 +151,20 @@ export class CoreTools {
   }
 
   public static get selectElementCommand() {
-    return createForTool(SelectionTool);
+    return createForTool(SelectionTool, {
+      execute: async () => {
+        const defaultTool = IModelApp.tools.find(
+          IModelApp.toolAdmin.defaultToolId
+        );
+
+        if (isSelectionTool(defaultTool)) {
+          await IModelApp.toolAdmin.startDefaultTool();
+          return;
+        }
+
+        await IModelApp.tools.run(SelectionTool.toolId);
+      },
+    });
   }
 
   public static get setupCameraWalkTool() {

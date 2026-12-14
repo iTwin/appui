@@ -6,7 +6,10 @@
  * @module Tools
  */
 
+import { ConditionalBooleanValue } from "@itwin/appui-abstract";
+import { IModelApp } from "@itwin/core-frontend";
 import { SelectionContextToolDefinitions } from "../selection/SelectionContextItemDef.js";
+import { SyncUiEventId } from "../syncui/UiSyncEvent.js";
 import {
   itemDefToToolbarActionItem,
   itemDefToToolbarGroupItem,
@@ -16,6 +19,7 @@ import type {
   ToolbarGroupItem,
 } from "../toolbar/ToolbarItem.js";
 import { CoreTools } from "./CoreToolDefinitions.js";
+import { isSelectionTool } from "./isSelectionTool.js";
 
 /* eslint-disable @typescript-eslint/no-deprecated */
 
@@ -65,10 +69,15 @@ export namespace ToolbarItems {
 
   /** Creates an action item that runs a `SelectionTool`. */
   export function createSelectElement(overrides?: Partial<ToolbarActionItem>) {
-    return itemDefToToolbarActionItem(
-      CoreTools.selectElementCommand,
-      overrides
+    const isActiveCondition = new ConditionalBooleanValue(
+      () => isSelectionTool(IModelApp.toolAdmin?.activeTool),
+      [SyncUiEventId.ToolActivated]
     );
+
+    return itemDefToToolbarActionItem(CoreTools.selectElementCommand, {
+      isActiveCondition,
+      ...overrides,
+    });
   }
 
   /** Creates an action item that runs a `SetupWalkCameraTool`. */
