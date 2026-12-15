@@ -11,26 +11,31 @@
 import { createFileRoute } from '@tanstack/react-router'
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SigninCallbackRouteImport } from './routes/signin-callback'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as LocalRouteImport } from './routes/local'
-import { Route as ITwinsRouteImport } from './routes/iTwins'
 import { Route as BlankRouteImport } from './routes/blank'
-import { Route as LocalFileNameRouteImport } from './routes/local_.$fileName'
-import { Route as ITwinITwinIdRouteImport } from './routes/iTwin_.$iTwinId'
+import { Route as ITwinsRouteImport } from './routes/iTwins'
+import { Route as LocalRouteImport } from './routes/local'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SigninCallbackRouteImport } from './routes/signin-callback'
 import { Route as BriefcaseFileNameRouteImport } from './routes/briefcase.$fileName'
+import { Route as ITwinITwinIdRouteImport } from './routes/iTwin_.$iTwinId'
+import { Route as LocalFileNameRouteImport } from './routes/local_.$fileName'
 import { Route as ITwinITwinIdIModelIModelIdRouteImport } from './routes/iTwin.$iTwinId.iModel.$iModelId'
 
 const IndexLazyRouteImport = createFileRoute('/')()
 
-const SigninCallbackRoute = SigninCallbackRouteImport.update({
-  id: '/signin-callback',
-  path: '/signin-callback',
+const IndexLazyRoute = IndexLazyRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
+} as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route))
+const BlankRoute = BlankRouteImport.update({
+  id: '/blank',
+  path: '/blank',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/blank.lazy').then((d) => d.Route))
+const ITwinsRoute = ITwinsRouteImport.update({
+  id: '/iTwins',
+  path: '/iTwins',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LocalRoute = LocalRouteImport.update({
@@ -38,29 +43,14 @@ const LocalRoute = LocalRouteImport.update({
   path: '/local',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/local.lazy').then((d) => d.Route))
-const ITwinsRoute = ITwinsRouteImport.update({
-  id: '/iTwins',
-  path: '/iTwins',
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlankRoute = BlankRouteImport.update({
-  id: '/blank',
-  path: '/blank',
-  getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./routes/blank.lazy').then((d) => d.Route))
-const IndexLazyRoute = IndexLazyRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./routes/index.lazy').then((d) => d.Route))
-const LocalFileNameRoute = LocalFileNameRouteImport.update({
-  id: '/local_/$fileName',
-  path: '/local/$fileName',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ITwinITwinIdRoute = ITwinITwinIdRouteImport.update({
-  id: '/iTwin_/$iTwinId',
-  path: '/iTwin/$iTwinId',
+const SigninCallbackRoute = SigninCallbackRouteImport.update({
+  id: '/signin-callback',
+  path: '/signin-callback',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BriefcaseFileNameRoute = BriefcaseFileNameRouteImport.update({
@@ -70,6 +60,16 @@ const BriefcaseFileNameRoute = BriefcaseFileNameRouteImport.update({
 } as any).lazy(() =>
   import('./routes/briefcase.$fileName.lazy').then((d) => d.Route),
 )
+const ITwinITwinIdRoute = ITwinITwinIdRouteImport.update({
+  id: '/iTwin_/$iTwinId',
+  path: '/iTwin/$iTwinId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocalFileNameRoute = LocalFileNameRouteImport.update({
+  id: '/local_/$fileName',
+  path: '/local/$fileName',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ITwinITwinIdIModelIModelIdRoute =
   ITwinITwinIdIModelIModelIdRouteImport.update({
     id: '/iTwin/$iTwinId/iModel/$iModelId',
@@ -168,32 +168,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/signin-callback': {
-      id: '/signin-callback'
-      path: '/signin-callback'
-      fullPath: '/signin-callback'
-      preLoaderRoute: typeof SigninCallbackRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/local': {
-      id: '/local'
-      path: '/local'
-      fullPath: '/local'
-      preLoaderRoute: typeof LocalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/iTwins': {
-      id: '/iTwins'
-      path: '/iTwins'
-      fullPath: '/iTwins'
-      preLoaderRoute: typeof ITwinsRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexLazyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blank': {
@@ -203,18 +182,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlankRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexLazyRouteImport
+    '/iTwins': {
+      id: '/iTwins'
+      path: '/iTwins'
+      fullPath: '/iTwins'
+      preLoaderRoute: typeof ITwinsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/local_/$fileName': {
-      id: '/local_/$fileName'
-      path: '/local/$fileName'
-      fullPath: '/local/$fileName'
-      preLoaderRoute: typeof LocalFileNameRouteImport
+    '/local': {
+      id: '/local'
+      path: '/local'
+      fullPath: '/local'
+      preLoaderRoute: typeof LocalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/signin-callback': {
+      id: '/signin-callback'
+      path: '/signin-callback'
+      fullPath: '/signin-callback'
+      preLoaderRoute: typeof SigninCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/briefcase/$fileName': {
+      id: '/briefcase/$fileName'
+      path: '/briefcase/$fileName'
+      fullPath: '/briefcase/$fileName'
+      preLoaderRoute: typeof BriefcaseFileNameRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/iTwin_/$iTwinId': {
@@ -224,11 +224,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ITwinITwinIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/briefcase/$fileName': {
-      id: '/briefcase/$fileName'
-      path: '/briefcase/$fileName'
-      fullPath: '/briefcase/$fileName'
-      preLoaderRoute: typeof BriefcaseFileNameRouteImport
+    '/local_/$fileName': {
+      id: '/local_/$fileName'
+      path: '/local/$fileName'
+      fullPath: '/local/$fileName'
+      preLoaderRoute: typeof LocalFileNameRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/iTwin/$iTwinId/iModel/$iModelId': {

@@ -50,7 +50,11 @@
       "@google-cloud/storage>teeny-request@9": "10",
       "uuid@<14.0.0": "^14.0.0",
       "postcss@<8.5.10": ">=8.5.10",
-      "axios@>=1.0.0 <1.15.2": ">=1.15.2"
+      "axios@>=1.0.0 <1.15.2": ">=1.15.2",
+      "glob@>=9.0.0 <=14.0.5": ">=14.0.6",
+      "minimatch@>=7.0.0 <11.0.8": ">=11.0.8",
+      "@itwin/core-i18n>i18next": "^26.3.4",
+      "@itwin/core-i18n>i18next-http-backend": "^4.0.5"
     }
   }
 }

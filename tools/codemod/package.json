@@ -23,8 +23,8 @@
   },
   "dependencies": {
     "@types/jscodeshift": "^0.12.0",
-    "glob": "^10.5.0",
-    "jscodeshift": "^0.16.1",
+    "glob": "^14.0.6",
+    "jscodeshift": "^17.4.1",
     "postcss": "~8.5.28",
     "postcss-scss": "~4.0.9",
     "postcss-value-parser": "~4.2.0",

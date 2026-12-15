@@ -23,15 +23,6 @@ interface ImportDeclarationMethods {
 }
 
 function importDeclarationPlugin(j: JSCodeshift) {
-  const globalMethods: GlobalMethods = {
-    findImportDeclarations(this: Collection, name) {
-      const filter = name ? { source: { value: name } } : undefined;
-      return this.find(
-        j.ImportDeclaration,
-        filter
-      ) as ImportDeclarationCollection;
-    },
-  };
   const methods: ImportDeclarationMethods = {
     removeSpecifier(this: ImportDeclarationCollection, specifier) {
       useImportSpecifier(j);
@@ -54,7 +45,6 @@ function importDeclarationPlugin(j: JSCodeshift) {
       return collection;
     },
   };
-  j.registerMethods(globalMethods);
   j.registerMethods(methods, j.ImportDeclaration);
 }
 
