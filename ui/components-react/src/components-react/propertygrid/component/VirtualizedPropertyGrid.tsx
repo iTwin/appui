@@ -65,6 +65,19 @@ interface VirtualizedPropertyGridBaseProps extends CommonPropertyGridProps {
   highlight?: PropertyGridContentHighlightProps;
   /** Custom property category renderer manager. Defaults to [[PropertyCategoryRendererManager.defaultManager]]. */
   propertyCategoryRendererManager?: PropertyCategoryRendererManager;
+  /**
+   * Props of the divider between label and value columns.
+   * @beta
+   */
+  dividerProps?: {
+    /**
+     * Ratio of the label column width to the width of the grid. Defaults to `0.25`. The grid keeps the ratio in its
+     * state when it's changed by the user, so this only needs to be set to restore a ratio, e.g. after the grid is re-mounted.
+     */
+    ratio?: number;
+    /** Called when the user changes label and value columns ratio by dragging the divider. */
+    onRatioChanged?: (ratio: number) => void;
+  };
   /** Width of the property grid component. */
   width: number;
   /** Height of the property grid component. */
@@ -410,6 +423,8 @@ class VirtualizedPropertyGridImpl extends React.Component<
             : defaultActionButtonWidth
         }
         maxPropertyDepth={this._getMaxItemDepth()}
+        columnRatio={this.props.dividerProps?.ratio}
+        onColumnRatioChanged={this.props.dividerProps?.onRatioChanged}
       >
         {(columnResizeContext) => (
           <PropertyGridEventsRelatedPropsSupplier

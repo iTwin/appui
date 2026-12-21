@@ -76,6 +76,18 @@ export function usePropertyGridModelSource(props: {
 export function useTrackedPropertyGridModelSource(props: {
   dataProvider: IPropertyDataProvider;
 }) {
+  const { modelSource, inProgress } =
+    useTrackedPropertyGridModelSourceWithData(props);
+  return { modelSource, inProgress };
+}
+
+/**
+ * Same as [[useTrackedPropertyGridModelSource]], but also returns the last loaded [[PropertyData]].
+ * @internal
+ */
+export function useTrackedPropertyGridModelSourceWithData(props: {
+  dataProvider: IPropertyDataProvider;
+}) {
   const { value: propertyData, inProgress } = usePropertyData(props);
   const { dataProvider } = { ...props };
 
@@ -90,7 +102,7 @@ export function useTrackedPropertyGridModelSource(props: {
     if (propertyData) modelSource.setPropertyData(propertyData);
   }, [modelSource, propertyData]);
 
-  return { modelSource, inProgress };
+  return { modelSource, inProgress, propertyData };
 }
 
 /**

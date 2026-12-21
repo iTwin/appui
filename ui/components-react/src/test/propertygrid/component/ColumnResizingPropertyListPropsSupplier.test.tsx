@@ -25,6 +25,62 @@ describe("ColumnResizingPropertyListPropsSupplier", () => {
     ];
   });
 
+  describe("controlled ratio", () => {
+    it("uses provided label-value ratio and updates when it changes", () => {
+      const { rerender } = render(
+        <ColumnResizingPropertyListPropsSupplier
+          orientation={Orientation.Horizontal}
+          width={100}
+          columnRatio={0.4}
+        >
+          {(listProps) => <PropertyList {...listProps} properties={records} />}
+        </ColumnResizingPropertyListPropsSupplier>
+      );
+      expect(screen.getByRole("presentation")).satisfy(
+        styleMatch({ gridTemplateColumns: "40% auto auto" })
+      );
+
+      rerender(
+        <ColumnResizingPropertyListPropsSupplier
+          orientation={Orientation.Horizontal}
+          width={100}
+          columnRatio={0.5}
+        >
+          {(listProps) => <PropertyList {...listProps} properties={records} />}
+        </ColumnResizingPropertyListPropsSupplier>
+      );
+      expect(screen.getByRole("presentation")).satisfy(
+        styleMatch({ gridTemplateColumns: "50% auto auto" })
+      );
+    });
+
+    it("calls `onColumnRatioChanged` when label-value ratio is modified", async () => {
+      const spy = vi.fn();
+      render(
+        <ColumnResizingPropertyListPropsSupplier
+          orientation={Orientation.Horizontal}
+          width={100}
+          onColumnRatioChanged={spy}
+        >
+          {(listProps) => <PropertyList {...listProps} properties={records} />}
+        </ColumnResizingPropertyListPropsSupplier>
+      );
+
+      await theUserTo.pointer([
+        {
+          target: screen.getByRole("button"),
+          keys: "[MouseLeft>]",
+          coords: { x: 10 },
+        },
+        { coords: { x: 40 } },
+      ]);
+
+      await waitFor(() => {
+        expect(spy).toHaveBeenLastCalledWith(expect.closeTo(0.55, 1));
+      });
+    });
+  });
+
   describe("ratio between label and value when width below minimum column size", () => {
     it("changes label-value ratio when it's modified within bounds", async () => {
       render(

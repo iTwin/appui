@@ -1931,6 +1931,8 @@ export interface PropertyData {
     categories: PropertyCategory[];
     // (undocumented)
     description?: string;
+    // @beta
+    itemId?: string;
     // (undocumented)
     label: PropertyRecord;
     // (undocumented)

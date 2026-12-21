@@ -7,11 +7,11 @@
  * @module PropertyGrid
  */
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   usePropertyGridEventHandler,
   usePropertyGridModel,
-  useTrackedPropertyGridModelSource,
+  useTrackedPropertyGridModelSourceWithData,
 } from "../internal/PropertyGridHooks.js";
 import type { PropertyCategoryRendererManager } from "../PropertyCategoryRendererManager.js";
 import type { IPropertyDataProvider } from "../PropertyDataProvider.js";
@@ -102,56 +102,62 @@ export const VirtualizedPropertyGridWithDataProvider: VirtualizedPropertyGridWit
     /* eslint-disable-next-line @typescript-eslint/no-deprecated */
     props: VirtualizedPropertyGridWithDataProviderProps
   ) => {
-    const { modelSource, inProgress } = useTrackedPropertyGridModelSource({
-      dataProvider: props.dataProvider,
-    });
+    const { modelSource, inProgress, propertyData } =
+      useTrackedPropertyGridModelSourceWithData({
+        dataProvider: props.dataProvider,
+      });
 
     const model = usePropertyGridModel({ modelSource });
     const eventHandler = usePropertyGridEventHandler({ modelSource });
+    const isLoaderShown = useDelayedLoader(inProgress);
 
+    // Columns ratio is stored here, so it's kept when the grid is re-mounted.
+    const [columnRatio, setColumnRatio] = useState<number>();
+    const dividerProps = useMemo(
+      () => ({ ratio: columnRatio, onRatioChanged: setColumnRatio }),
+      [columnRatio]
+    );
+
+    if (!model) return <Loader />;
+
+    // The grid is kept mounted while data is reloaded, so it keeps its state, like the scroll position.
     return (
-      <DelayedLoaderRenderer shouldRenderLoader={inProgress || !model}>
-        {model && (
-          <VirtualizedPropertyGrid
-            {...props}
-            model={model}
-            eventHandler={eventHandler}
-            // eslint-disable-next-line @typescript-eslint/no-deprecated
-            editorSystem={props.editorSystem ?? "legacy"}
-          />
-        )}
-      </DelayedLoaderRenderer>
+      <div className="components-virtualized-property-grid-with-data-provider">
+        <VirtualizedPropertyGrid
+          {...props}
+          // Re-mount the grid when data of another item is loaded to reset its state, like the scroll position.
+          key={propertyData?.itemId}
+          model={model}
+          eventHandler={eventHandler}
+          // eslint-disable-next-line @typescript-eslint/no-deprecated
+          editorSystem={props.editorSystem ?? "legacy"}
+          dividerProps={dividerProps}
+        />
+        {isLoaderShown && <Loader />}
+      </div>
     );
   };
 
-interface DelayedLoaderRendererProps {
-  shouldRenderLoader: boolean;
-}
-
-function DelayedLoaderRenderer({
-  children,
-  shouldRenderLoader,
-}: React.PropsWithChildren<DelayedLoaderRendererProps>) {
-  const [showSpinner, setShowSpinner] = useState(shouldRenderLoader);
-  useEffect(() => {
-    if (!shouldRenderLoader) {
-      setShowSpinner(shouldRenderLoader);
-      return;
-    }
-
-    // only set a timeout when shouldRenderLoader is set to `true`
-    const timeout = setTimeout(() => {
-      setShowSpinner(shouldRenderLoader);
-    }, 250);
-
-    return () => clearTimeout(timeout);
-  }, [shouldRenderLoader]);
-
-  return !showSpinner ? (
-    <>{children}</>
-  ) : (
+function Loader() {
+  return (
     <div className="components-virtualized-property-grid-loader">
       <ProgressRadial indeterminate size={"large"} />
     </div>
   );
+}
+
+/** Returns `true` when loading takes longer than 250 ms. */
+function useDelayedLoader(isLoading: boolean) {
+  const [isLoaderShown, setIsLoaderShown] = useState(false);
+  useEffect(() => {
+    if (!isLoading) {
+      // The model is updated from an effect too, so hiding the loader here avoids briefly showing outdated data.
+      setIsLoaderShown(false);
+      return;
+    }
+
+    const timeout = setTimeout(() => setIsLoaderShown(true), 250);
+    return () => clearTimeout(timeout);
+  }, [isLoading]);
+  return isLoaderShown;
 }

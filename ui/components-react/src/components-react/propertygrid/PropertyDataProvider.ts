@@ -38,6 +38,14 @@ export interface PropertyData {
    * @beta
    */
   reusePropertyDataState?: boolean;
+
+  /**
+   * Identifier of the item, which properties this data contains, e.g. ID of the selected element. When set, property
+   * grid resets its state, like the scroll position, when data with a different `itemId` is loaded, and keeps it when
+   * data of the same item is reloaded, e.g. after a property is edited.
+   * @beta
+   */
+  itemId?: string;
 }
 
 /** A signature for property data change listeners
