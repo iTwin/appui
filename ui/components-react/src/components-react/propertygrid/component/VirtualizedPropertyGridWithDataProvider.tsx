@@ -139,18 +139,26 @@ export const VirtualizedPropertyGridWithDataProvider: VirtualizedPropertyGridWit
     // The grid is kept mounted while data is reloaded, so it keeps its state, like the scroll position.
     return (
       <div className="components-virtualized-property-grid-with-data-provider">
-        <VirtualizedPropertyGridImpl
-          {...props}
-          ref={implRef}
-          model={model}
-          eventHandler={eventHandler}
-          // eslint-disable-next-line @typescript-eslint/no-deprecated
-          editorSystem={props.editorSystem ?? "legacy"}
-        />
+        {/* Loader only covers the grid visually, so the grid is made inert to prevent keyboard and screen reader access to outdated data. */}
+        <div inert={isLoaderShown ? inertAttributeValue : undefined}>
+          <VirtualizedPropertyGridImpl
+            {...props}
+            ref={implRef}
+            model={model}
+            eventHandler={eventHandler}
+            // eslint-disable-next-line @typescript-eslint/no-deprecated
+            editorSystem={props.editorSystem ?? "legacy"}
+          />
+        </div>
         {isLoaderShown && <Loader />}
       </div>
     );
   };
+
+/** React 19 treats `inert` as a boolean attribute, while React 18 only renders it when it's a string. */
+const inertAttributeValue = (
+  Number(React.version.split(".")[0]) >= 19 ? true : ""
+) as boolean;
 
 function Loader() {
   return (

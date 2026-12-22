@@ -1369,6 +1369,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       expect(
         container.querySelector(".components-virtualized-property-grid")
       ).toBe(grid);
+      expect(grid!.closest("[inert]")).not.toBeNull();
 
       await act(async () => result.resolve(createData({ prop: "Value 2" })));
       await findByText("Value 2");
@@ -1376,6 +1377,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       expect(
         container.querySelector(".components-virtualized-property-grid")
       ).toBe(grid);
+      expect(grid!.closest("[inert]")).toBeNull();
     });
 
     it("keeps scroll position when data is reloaded", async () => {
