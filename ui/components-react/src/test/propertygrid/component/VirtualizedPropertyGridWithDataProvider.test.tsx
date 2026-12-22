@@ -18,7 +18,10 @@ import {
   within,
 } from "@testing-library/react";
 import type { HighlightingComponentProps } from "../../../components-react/common/HighlightingComponentProps.js";
-import type { VirtualizedPropertyGridWithDataProviderProps } from "../../../components-react/propertygrid/component/VirtualizedPropertyGridWithDataProvider.js";
+import type {
+  VirtualizedPropertyGridWithDataProviderAttributes,
+  VirtualizedPropertyGridWithDataProviderProps,
+} from "../../../components-react/propertygrid/component/VirtualizedPropertyGridWithDataProvider.js";
 import { VirtualizedPropertyGridWithDataProvider } from "../../../components-react/propertygrid/component/VirtualizedPropertyGridWithDataProvider.js";
 import { FilteredType } from "../../../components-react/propertygrid/dataproviders/filterers/PropertyDataFiltererBase.js";
 import * as FlatPropertyRendererExports from "../../../components-react/propertygrid/internal/flat-properties/FlatPropertyRenderer.js";
@@ -1306,11 +1309,10 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
   describe("data reload", () => {
     function createData(
       values: { [name: string]: string },
-      itemId?: string
+      label = "Item Label"
     ): PropertyData {
       return {
-        itemId,
-        label: PropertyRecord.fromString("Item Label"),
+        label: PropertyRecord.fromString(label),
         categories: [{ name: "Group", label: "Group", expand: true }],
         records: {
           Group: Object.entries(values).map(([name, value]) =>
@@ -1438,14 +1440,17 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       expect(getColumnsStyle(getByText("prop"))).toContain("35%");
     });
 
-    it("resets scroll position when data of another item is loaded", async () => {
+    it("scrolls to the top when `scrollToTop` is called through `gridRef`", async () => {
       const values = Object.fromEntries(
         Array.from({ length: 100 }, (_, i) => [`prop${i}`, `Value ${i}`])
       );
-      const provider = createDataProvider(createData(values, "a"));
-      const { container, findByText, getByText, queryByText } = render(
+      const provider = createDataProvider(createData(values));
+      const ref =
+        React.createRef<VirtualizedPropertyGridWithDataProviderAttributes>();
+      const { container, findByText, queryByText } = render(
         <VirtualizedPropertyGridWithDataProvider
           {...defaultProps}
+          gridRef={ref}
           height={200}
           dataProvider={provider}
         />
@@ -1463,21 +1468,34 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       fireEvent.scroll(scrollContainer);
       await waitFor(() => expect(queryByText("Group")).toBeNull());
 
-      await reloadSlowly(container, provider, createData(values, "b"));
+      act(() => ref.current!.scrollToTop());
 
-      const newScrollContainer = container.querySelector<HTMLElement>(
-        ".ReactWindow__VariableSizeList"
-      )!;
-      expect(newScrollContainer).not.toBe(scrollContainer);
-      expect(newScrollContainer.scrollTop).toEqual(0);
-      getByText("Group");
+      expect(scrollContainer.scrollTop).toEqual(0);
+      await findByText("Group");
     });
 
-    it("keeps scroll position when data of the same item is reloaded", async () => {
+    it("doesn't throw when `scrollToTop` is called before data is loaded", () => {
+      const provider = createDataProvider(createData({ prop: "Value" }));
+      provider.getData.mockReturnValue(new ResolvablePromise<PropertyData>());
+      const ref =
+        React.createRef<VirtualizedPropertyGridWithDataProviderAttributes>();
+      const { container } = render(
+        <VirtualizedPropertyGridWithDataProvider
+          {...defaultProps}
+          gridRef={ref}
+          dataProvider={provider}
+        />
+      );
+      expect(getLoader(container)).not.toBeNull();
+
+      expect(() => ref.current!.scrollToTop()).not.toThrow();
+    });
+
+    it("keeps scroll position when data with a different label is loaded", async () => {
       const values = Object.fromEntries(
         Array.from({ length: 100 }, (_, i) => [`prop${i}`, `Value ${i}`])
       );
-      const provider = createDataProvider(createData(values, "a"));
+      const provider = createDataProvider(createData(values, "Item A"));
       const { container, findByText, queryByText } = render(
         <VirtualizedPropertyGridWithDataProvider
           {...defaultProps}
@@ -1498,11 +1516,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       fireEvent.scroll(scrollContainer);
       await waitFor(() => expect(queryByText("Group")).toBeNull());
 
-      await reloadSlowly(
-        container,
-        provider,
-        createData({ ...values, prop50: "Updated Value" }, "a")
-      );
+      await reloadSlowly(container, provider, createData(values, "Item B"));
 
       expect(container.querySelector(".ReactWindow__VariableSizeList")).toBe(
         scrollContainer
@@ -1510,31 +1524,10 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       expect(scrollContainer.scrollTop).toEqual(1400);
     });
 
-    it("doesn't re-mount the grid when data with a different label is loaded without `itemId`", async () => {
-      const provider = createDataProvider(createData({ prop: "Value 1" }));
-      const { container, findByText } = render(
-        <VirtualizedPropertyGridWithDataProvider
-          {...defaultProps}
-          dataProvider={provider}
-        />
+    it("keeps label and value columns ratio when data with a different label is loaded", async () => {
+      const provider = createDataProvider(
+        createData({ prop: "Value 1" }, "Item A")
       );
-      await findByText("prop");
-      const grid = container.querySelector(
-        ".components-virtualized-property-grid"
-      );
-
-      await reloadSlowly(container, provider, {
-        ...createData({ prop: "Value 2" }),
-        label: PropertyRecord.fromString("Another Item Label"),
-      });
-      await findByText("Value 2");
-      expect(
-        container.querySelector(".components-virtualized-property-grid")
-      ).toBe(grid);
-    });
-
-    it("keeps label and value columns ratio when data of another item is loaded", async () => {
-      const provider = createDataProvider(createData({ prop: "Value 1" }, "a"));
       const { container, findByText, getByText } = render(
         <VirtualizedPropertyGridWithDataProvider
           {...defaultProps}
@@ -1554,11 +1547,11 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       await reloadSlowly(
         container,
         provider,
-        createData({ prop: "Value 2" }, "b")
+        createData({ prop: "Value 2" }, "Item B")
       );
       expect(
         container.querySelector(".components-virtualized-property-grid")
-      ).not.toBe(grid);
+      ).toBe(grid);
       expect(getColumnsStyle(getByText("prop"))).toContain("35%");
     });
 

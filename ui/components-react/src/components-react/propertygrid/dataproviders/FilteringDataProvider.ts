@@ -115,9 +115,7 @@ export class FilteringPropertyDataProvider
   }
 
   private async filterPropertyData(propertyData: PropertyData) {
-    const { categories, records, label, description, itemId } = {
-      ...propertyData,
-    };
+    const { categories, records, label, description } = { ...propertyData };
     const {
       filteredCategories,
       filteredRecords,
@@ -153,7 +151,6 @@ export class FilteringPropertyDataProvider
       categories: filteredCategories,
       records: filteredRecords,
       reusePropertyDataState: false,
-      itemId,
       matchesCount,
       getMatchByIndex,
       filteredTypes: uniqueTypes,

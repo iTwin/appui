@@ -354,6 +354,7 @@ export {
 } from "./components-react/propertygrid/component/VirtualizedPropertyGrid.js";
 export {
   VirtualizedPropertyGridWithDataProvider,
+  VirtualizedPropertyGridWithDataProviderAttributes,
   VirtualizedPropertyGridWithDataProviderProps,
 } from "./components-react/propertygrid/component/VirtualizedPropertyGridWithDataProvider.js";
 export {

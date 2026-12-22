@@ -40,10 +40,6 @@ export interface ColumnResizingPropertyListPropsSupplierProps {
   actionButtonWidth?: number;
   /** Maximum depth of the properties shown */
   maxPropertyDepth?: number;
-  /** Initial ratio of the label column. The current ratio is updated when this changes. */
-  columnRatio?: number;
-  /** Called when the ratio is changed by the user */
-  onColumnRatioChanged?: (ratio: number) => void;
   /** A callback that receives the required column-resize-related props for the [[PropertyList]] component  */
   children: (props: ColumnResizeRelatedPropertyListProps) => React.ReactNode;
 }
@@ -70,7 +66,7 @@ export class ColumnResizingPropertyListPropsSupplier extends React.Component<
   private _maxRatio = this._defaultMaxRatio;
 
   public override state: ColumnResizingPropertyListPropsSupplierState = {
-    columnRatio: this.props.columnRatio ?? this._initialRatio,
+    columnRatio: this._initialRatio,
     isResizeHandleHovered: false,
     isResizeHandleBeingDragged: false,
   };
@@ -86,21 +82,8 @@ export class ColumnResizingPropertyListPropsSupplier extends React.Component<
     if (this.state.columnRatio === ratio) return { ratio };
 
     this.setState({ columnRatio: ratio });
-    this.props.onColumnRatioChanged?.(ratio);
     return { ratio };
   };
-
-  public override componentDidUpdate(
-    prevProps: ColumnResizingPropertyListPropsSupplierProps
-  ) {
-    const { columnRatio } = this.props;
-    if (
-      columnRatio !== undefined &&
-      columnRatio !== prevProps.columnRatio &&
-      columnRatio !== this.state.columnRatio
-    )
-      this.setState({ columnRatio });
-  }
 
   private _onResizeHandleHoverChanged = (isHovered: boolean) => {
     this.setState({ isResizeHandleHovered: isHovered });

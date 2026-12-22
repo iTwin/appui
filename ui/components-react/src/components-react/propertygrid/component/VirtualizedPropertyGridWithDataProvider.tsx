@@ -7,11 +7,11 @@
  * @module PropertyGrid
  */
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useImperativeHandle, useRef, useState } from "react";
 import {
   usePropertyGridEventHandler,
   usePropertyGridModel,
-  useTrackedPropertyGridModelSourceWithData,
+  useTrackedPropertyGridModelSource,
 } from "../internal/PropertyGridHooks.js";
 import type { PropertyCategoryRendererManager } from "../PropertyCategoryRendererManager.js";
 import type { IPropertyDataProvider } from "../PropertyDataProvider.js";
@@ -19,7 +19,7 @@ import type {
   CommonPropertyGridProps,
   PropertyGridContentHighlightProps,
 } from "./PropertyGridCommons.js";
-import { VirtualizedPropertyGrid } from "./VirtualizedPropertyGrid.js";
+import { VirtualizedPropertyGridImpl } from "./VirtualizedPropertyGrid.js";
 import { ProgressRadial } from "@itwin/itwinui-react";
 
 /**
@@ -37,6 +37,11 @@ interface VirtualizedPropertyGridWithDataProviderBaseProps
   width: number;
   /** Height of the property grid component. */
   height: number;
+  /**
+   * Ref that gives access to [[VirtualizedPropertyGridWithDataProviderAttributes]], e.g. to reset the scroll position.
+   * @beta
+   */
+  gridRef?: React.Ref<VirtualizedPropertyGridWithDataProviderAttributes>;
 }
 
 /** @public */
@@ -73,6 +78,18 @@ export type VirtualizedPropertyGridWithDataProviderProps =
   | VirtualizedPropertyGridWithDataProviderLegacyProps
   | VirtualizedPropertyGridWithDataProviderNewProps;
 
+/**
+ * Attributes of [[VirtualizedPropertyGridWithDataProvider]] component, accessible through its `gridRef` prop.
+ * @beta
+ */
+export interface VirtualizedPropertyGridWithDataProviderAttributes {
+  /**
+   * Scrolls the grid to the top. The grid keeps its scroll position when data is reloaded, so this
+   * can be used to reset it when properties of another item are loaded, e.g. when selection changes.
+   */
+  scrollToTop(): void;
+}
+
 interface VirtualizedPropertyGridWithDataProviderComponent {
   /**
    * [[VirtualizedPropertyGrid]] React Component which takes a data provider and
@@ -102,20 +119,19 @@ export const VirtualizedPropertyGridWithDataProvider: VirtualizedPropertyGridWit
     /* eslint-disable-next-line @typescript-eslint/no-deprecated */
     props: VirtualizedPropertyGridWithDataProviderProps
   ) => {
-    const { modelSource, inProgress, propertyData } =
-      useTrackedPropertyGridModelSourceWithData({
-        dataProvider: props.dataProvider,
-      });
+    const { modelSource, inProgress } = useTrackedPropertyGridModelSource({
+      dataProvider: props.dataProvider,
+    });
 
     const model = usePropertyGridModel({ modelSource });
     const eventHandler = usePropertyGridEventHandler({ modelSource });
     const isLoaderShown = useDelayedLoader(inProgress);
-
-    // Columns ratio is stored here, so it's kept when the grid is re-mounted.
-    const [columnRatio, setColumnRatio] = useState<number>();
-    const dividerProps = useMemo(
-      () => ({ ratio: columnRatio, onRatioChanged: setColumnRatio }),
-      [columnRatio]
+    // `VirtualizedPropertyGridImpl` is rendered directly to get a ref to it without adding a ref to `VirtualizedPropertyGrid`.
+    const implRef = useRef<VirtualizedPropertyGridImpl>(null);
+    useImperativeHandle(
+      props.gridRef,
+      () => ({ scrollToTop: () => implRef.current?.scrollToTop() }),
+      []
     );
 
     if (!model) return <Loader />;
@@ -123,15 +139,13 @@ export const VirtualizedPropertyGridWithDataProvider: VirtualizedPropertyGridWit
     // The grid is kept mounted while data is reloaded, so it keeps its state, like the scroll position.
     return (
       <div className="components-virtualized-property-grid-with-data-provider">
-        <VirtualizedPropertyGrid
+        <VirtualizedPropertyGridImpl
           {...props}
-          // Re-mount the grid when data of another item is loaded to reset its state, like the scroll position.
-          key={propertyData?.itemId}
+          ref={implRef}
           model={model}
           eventHandler={eventHandler}
           // eslint-disable-next-line @typescript-eslint/no-deprecated
           editorSystem={props.editorSystem ?? "legacy"}
-          dividerProps={dividerProps}
         />
         {isLoaderShown && <Loader />}
       </div>

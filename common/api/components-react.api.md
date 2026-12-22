@@ -1931,8 +1931,6 @@ export interface PropertyData {
     categories: PropertyCategory[];
     // (undocumented)
     description?: string;
-    // @beta
-    itemId?: string;
     // (undocumented)
     label: PropertyRecord;
     // (undocumented)
@@ -3471,6 +3469,11 @@ export type VirtualizedPropertyGridProps = VirtualizedPropertyGridLegacyProps | 
 
 // @public
 export const VirtualizedPropertyGridWithDataProvider: VirtualizedPropertyGridWithDataProviderComponent;
+
+// @beta
+export interface VirtualizedPropertyGridWithDataProviderAttributes {
+    scrollToTop(): void;
+}
 
 // @public @deprecated
 export type VirtualizedPropertyGridWithDataProviderProps = VirtualizedPropertyGridWithDataProviderLegacyProps | VirtualizedPropertyGridWithDataProviderNewProps;

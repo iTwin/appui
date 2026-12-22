@@ -227,32 +227,6 @@ describe("FilteringDataProvider", () => {
       expect(propertyData).toEqual(originalPropertyData);
     });
 
-    it("Should keep `itemId` of original data if filter is active", async () => {
-      dataProvider.getData = async () => ({
-        ...originalPropertyData,
-        itemId: "test-item",
-      });
-      mockFilterer.setup((x) => x.isActive).returns(() => true);
-      mockFilterer
-        .setup(async (x) =>
-          x.recordMatchesFilter(moq.It.isAny(), moq.It.isAny())
-        )
-        .returns(async () => ({ matchesFilter: false }));
-      mockFilterer
-        .setup(async (x) =>
-          x.categoryMatchesFilter(moq.It.isAny(), moq.It.isAny())
-        )
-        .returns(async () => ({ matchesFilter: false }));
-
-      const filteringProvider = new FilteringPropertyDataProvider(
-        dataProvider,
-        mockFilterer.object
-      );
-
-      const propertyData = await filteringProvider.getData();
-      expect(propertyData.itemId).toEqual("test-item");
-    });
-
     it("Should return empty property data and matchesCount equal to 0 if filter is enabled and nothing matches it", async () => {
       mockFilterer.setup((x) => x.isActive).returns(() => true);
       mockFilterer
