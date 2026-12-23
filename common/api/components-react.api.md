@@ -3470,11 +3470,6 @@ export type VirtualizedPropertyGridProps = VirtualizedPropertyGridLegacyProps | 
 // @public
 export const VirtualizedPropertyGridWithDataProvider: VirtualizedPropertyGridWithDataProviderComponent;
 
-// @beta
-export interface VirtualizedPropertyGridWithDataProviderAttributes {
-    scrollToTop(): void;
-}
-
 // @public @deprecated
 export type VirtualizedPropertyGridWithDataProviderProps = VirtualizedPropertyGridWithDataProviderLegacyProps | VirtualizedPropertyGridWithDataProviderNewProps;
 

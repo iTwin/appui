@@ -18,10 +18,7 @@ import {
   within,
 } from "@testing-library/react";
 import type { HighlightingComponentProps } from "../../../components-react/common/HighlightingComponentProps.js";
-import type {
-  VirtualizedPropertyGridWithDataProviderAttributes,
-  VirtualizedPropertyGridWithDataProviderProps,
-} from "../../../components-react/propertygrid/component/VirtualizedPropertyGridWithDataProvider.js";
+import type { VirtualizedPropertyGridWithDataProviderProps } from "../../../components-react/propertygrid/component/VirtualizedPropertyGridWithDataProvider.js";
 import { VirtualizedPropertyGridWithDataProvider } from "../../../components-react/propertygrid/component/VirtualizedPropertyGridWithDataProvider.js";
 import { FilteredType } from "../../../components-react/propertygrid/dataproviders/filterers/PropertyDataFiltererBase.js";
 import * as FlatPropertyRendererExports from "../../../components-react/propertygrid/internal/flat-properties/FlatPropertyRenderer.js";
@@ -1307,12 +1304,9 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
   });
 
   describe("data reload", () => {
-    function createData(
-      values: { [name: string]: string },
-      label = "Item Label"
-    ): PropertyData {
+    function createData(values: { [name: string]: string }): PropertyData {
       return {
-        label: PropertyRecord.fromString(label),
+        label: PropertyRecord.fromString("Item Label"),
         categories: [{ name: "Group", label: "Group", expand: true }],
         records: {
           Group: Object.entries(values).map(([name, value]) =>
@@ -1439,121 +1433,6 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       );
 
       await reloadSlowly(container, provider, createData({ prop: "Value 2" }));
-      expect(getColumnsStyle(getByText("prop"))).toContain("35%");
-    });
-
-    it("scrolls to the top when `scrollToTop` is called through `gridRef`", async () => {
-      const values = Object.fromEntries(
-        Array.from({ length: 100 }, (_, i) => [`prop${i}`, `Value ${i}`])
-      );
-      const provider = createDataProvider(createData(values));
-      const ref =
-        React.createRef<VirtualizedPropertyGridWithDataProviderAttributes>();
-      const { container, findByText, queryByText } = render(
-        <VirtualizedPropertyGridWithDataProvider
-          {...defaultProps}
-          gridRef={ref}
-          height={200}
-          dataProvider={provider}
-        />
-      );
-      await findByText("Group");
-
-      const scrollContainer = container.querySelector<HTMLElement>(
-        ".ReactWindow__VariableSizeList"
-      )!;
-      Object.defineProperties(scrollContainer, {
-        clientHeight: { value: 200 },
-        scrollHeight: { value: 3000 },
-      });
-      scrollContainer.scrollTop = 1400;
-      fireEvent.scroll(scrollContainer);
-      await waitFor(() => expect(queryByText("Group")).toBeNull());
-
-      act(() => ref.current!.scrollToTop());
-
-      expect(scrollContainer.scrollTop).toEqual(0);
-      await findByText("Group");
-    });
-
-    it("doesn't throw when `scrollToTop` is called before data is loaded", () => {
-      const provider = createDataProvider(createData({ prop: "Value" }));
-      provider.getData.mockReturnValue(new ResolvablePromise<PropertyData>());
-      const ref =
-        React.createRef<VirtualizedPropertyGridWithDataProviderAttributes>();
-      const { container } = render(
-        <VirtualizedPropertyGridWithDataProvider
-          {...defaultProps}
-          gridRef={ref}
-          dataProvider={provider}
-        />
-      );
-      expect(getLoader(container)).not.toBeNull();
-
-      expect(() => ref.current!.scrollToTop()).not.toThrow();
-    });
-
-    it("keeps scroll position when data with a different label is loaded", async () => {
-      const values = Object.fromEntries(
-        Array.from({ length: 100 }, (_, i) => [`prop${i}`, `Value ${i}`])
-      );
-      const provider = createDataProvider(createData(values, "Item A"));
-      const { container, findByText, queryByText } = render(
-        <VirtualizedPropertyGridWithDataProvider
-          {...defaultProps}
-          height={200}
-          dataProvider={provider}
-        />
-      );
-      await findByText("Group");
-
-      const scrollContainer = container.querySelector<HTMLElement>(
-        ".ReactWindow__VariableSizeList"
-      )!;
-      Object.defineProperties(scrollContainer, {
-        clientHeight: { value: 200 },
-        scrollHeight: { value: 3000 },
-      });
-      scrollContainer.scrollTop = 1400;
-      fireEvent.scroll(scrollContainer);
-      await waitFor(() => expect(queryByText("Group")).toBeNull());
-
-      await reloadSlowly(container, provider, createData(values, "Item B"));
-
-      expect(container.querySelector(".ReactWindow__VariableSizeList")).toBe(
-        scrollContainer
-      );
-      expect(scrollContainer.scrollTop).toEqual(1400);
-    });
-
-    it("keeps label and value columns ratio when data with a different label is loaded", async () => {
-      const provider = createDataProvider(
-        createData({ prop: "Value 1" }, "Item A")
-      );
-      const { container, findByText, getByText } = render(
-        <VirtualizedPropertyGridWithDataProvider
-          {...defaultProps}
-          width={500}
-          dataProvider={provider}
-        />
-      );
-      await findByText("prop");
-      await dragColumnSeparator(container, 50);
-      await waitFor(() =>
-        expect(getColumnsStyle(getByText("prop"))).toContain("35%")
-      );
-
-      const grid = container.querySelector(
-        ".components-virtualized-property-grid"
-      );
-      await reloadSlowly(
-        container,
-        provider,
-        createData({ prop: "Value 2" }, "Item B")
-      );
-      expect(
-        container.querySelector(".components-virtualized-property-grid")
-      ).toBe(grid);
       expect(getColumnsStyle(getByText("prop"))).toContain("35%");
     });
 

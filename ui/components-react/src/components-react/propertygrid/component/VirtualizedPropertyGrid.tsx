@@ -245,11 +245,6 @@ export class VirtualizedPropertyGridImpl extends React.Component<
     };
   }
 
-  /** Scrolls the grid to the top. */
-  public scrollToTop() {
-    this._listRef.current?.scrollTo(0);
-  }
-
   // eslint-disable-next-line @typescript-eslint/no-deprecated
   public override componentDidUpdate(prevProps: VirtualizedPropertyGridProps) {
     if (

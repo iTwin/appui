@@ -7,7 +7,7 @@
  * @module PropertyGrid
  */
 
-import React, { useEffect, useImperativeHandle, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   usePropertyGridEventHandler,
   usePropertyGridModel,
@@ -19,7 +19,7 @@ import type {
   CommonPropertyGridProps,
   PropertyGridContentHighlightProps,
 } from "./PropertyGridCommons.js";
-import { VirtualizedPropertyGridImpl } from "./VirtualizedPropertyGrid.js";
+import { VirtualizedPropertyGrid } from "./VirtualizedPropertyGrid.js";
 import { ProgressRadial } from "@itwin/itwinui-react";
 
 /**
@@ -37,11 +37,6 @@ interface VirtualizedPropertyGridWithDataProviderBaseProps
   width: number;
   /** Height of the property grid component. */
   height: number;
-  /**
-   * Ref that gives access to [[VirtualizedPropertyGridWithDataProviderAttributes]], e.g. to reset the scroll position.
-   * @beta
-   */
-  gridRef?: React.Ref<VirtualizedPropertyGridWithDataProviderAttributes>;
 }
 
 /** @public */
@@ -77,18 +72,6 @@ interface VirtualizedPropertyGridWithDataProviderNewProps
 export type VirtualizedPropertyGridWithDataProviderProps =
   | VirtualizedPropertyGridWithDataProviderLegacyProps
   | VirtualizedPropertyGridWithDataProviderNewProps;
-
-/**
- * Attributes of [[VirtualizedPropertyGridWithDataProvider]] component, accessible through its `gridRef` prop.
- * @beta
- */
-export interface VirtualizedPropertyGridWithDataProviderAttributes {
-  /**
-   * Scrolls the grid to the top. The grid keeps its scroll position when data is reloaded, so this
-   * can be used to reset it when properties of another item are loaded, e.g. when selection changes.
-   */
-  scrollToTop(): void;
-}
 
 interface VirtualizedPropertyGridWithDataProviderComponent {
   /**
@@ -126,13 +109,6 @@ export const VirtualizedPropertyGridWithDataProvider: VirtualizedPropertyGridWit
     const model = usePropertyGridModel({ modelSource });
     const eventHandler = usePropertyGridEventHandler({ modelSource });
     const isLoaderShown = useDelayedLoader(inProgress);
-    // `VirtualizedPropertyGridImpl` is rendered directly to get a ref to it without adding a ref to `VirtualizedPropertyGrid`.
-    const implRef = useRef<VirtualizedPropertyGridImpl>(null);
-    useImperativeHandle(
-      props.gridRef,
-      () => ({ scrollToTop: () => implRef.current?.scrollToTop() }),
-      []
-    );
 
     if (!model) return <Loader />;
 
@@ -141,9 +117,8 @@ export const VirtualizedPropertyGridWithDataProvider: VirtualizedPropertyGridWit
       <div className="components-virtualized-property-grid-with-data-provider">
         {/* Loader only covers the grid visually, so the grid is made inert to prevent keyboard and screen reader access to outdated data. */}
         <div inert={isLoaderShown ? inertAttributeValue : undefined}>
-          <VirtualizedPropertyGridImpl
+          <VirtualizedPropertyGrid
             {...props}
-            ref={implRef}
             model={model}
             eventHandler={eventHandler}
             // eslint-disable-next-line @typescript-eslint/no-deprecated
