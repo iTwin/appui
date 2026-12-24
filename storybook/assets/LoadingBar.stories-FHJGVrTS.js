@@ -1,0 +1,31 @@
+import { n as __esmMin } from "./rolldown-runtime-BBkY96n8.js";
+import { r as init_Decorators, t as AppUiDecorator } from "./Decorators-XlxjAdFS.js";
+import { n as init_LoadingBar, t as LoadingBar } from "./LoadingBar-3gRHiqa-.js";
+// src/deprecated/LoadingBar.stories.tsx
+var meta, Basic, __namedExportsOrder;
+function init_LoadingBar_stories() {
+	return (init_LoadingBar_stories = __esmMin((() => {
+		init_LoadingBar();
+		init_Decorators();
+		meta = {
+			title: "Deprecated/LoadingBar",
+			component: LoadingBar,
+			tags: ["autodocs"],
+			decorators: [AppUiDecorator]
+		};
+		Basic = {};
+		__namedExportsOrder = ["Basic"];
+		Basic.parameters = {
+			...Basic.parameters,
+			docs: {
+				...Basic.parameters?.docs,
+				source: {
+					originalSource: "{}",
+					...Basic.parameters?.docs?.source
+				}
+			}
+		};
+	})))();
+}
+init_LoadingBar_stories();
+export { Basic, __namedExportsOrder, meta as default };
