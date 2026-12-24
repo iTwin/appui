@@ -1,5 +1,7 @@
 # Change Log - @itwin/core-react
 
+## 5.38.2
+
 ## 5.38.1
 
 ### Patch Changes

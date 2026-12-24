@@ -1,5 +1,14 @@
 # Change Log - @itwin/appui-react
 
+## 5.38.2
+
+### Patch Changes
+
+- 10c1ce6: Fixed `widgetTabActions` preview feature rendering widget tab labels at 14px instead of `0.9em` (12.6px) to match classic AppUI widget tabs.
+  - @itwin/components-react@5.38.2
+  - @itwin/core-react@5.38.2
+  - @itwin/imodel-components-react@5.38.2
+
 ## 5.38.1
 
 ### Patch Changes
