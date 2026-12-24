@@ -11,6 +11,17 @@
   justify-content: center;
 }
 
+.components-virtualized-property-grid-with-data-provider {
+  position: relative;
+
+  > .components-virtualized-property-grid-loader {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--iui-color-background);
+  }
+}
+
 .components-property-grid-wrapper {
   @include uicore-touch-scrolling;
   @include uicore-scrollbar();

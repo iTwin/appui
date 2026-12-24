@@ -108,10 +108,15 @@ export const VirtualizedPropertyGridWithDataProvider: VirtualizedPropertyGridWit
 
     const model = usePropertyGridModel({ modelSource });
     const eventHandler = usePropertyGridEventHandler({ modelSource });
+    const isLoaderShown = useDelayedLoader(inProgress);
 
+    if (!model) return <Loader />;
+
+    // The grid is kept mounted while data is reloaded, so it keeps its state, like the scroll position.
     return (
-      <DelayedLoaderRenderer shouldRenderLoader={inProgress || !model}>
-        {model && (
+      <div className="components-virtualized-property-grid-with-data-provider">
+        {/* Loader only covers the grid visually, so the grid is made inert to prevent keyboard and screen reader access to outdated data. */}
+        <div inert={isLoaderShown ? inertAttributeValue : undefined}>
           <VirtualizedPropertyGrid
             {...props}
             model={model}
@@ -119,39 +124,37 @@ export const VirtualizedPropertyGridWithDataProvider: VirtualizedPropertyGridWit
             // eslint-disable-next-line @typescript-eslint/no-deprecated
             editorSystem={props.editorSystem ?? "legacy"}
           />
-        )}
-      </DelayedLoaderRenderer>
+        </div>
+        {isLoaderShown && <Loader />}
+      </div>
     );
   };
 
-interface DelayedLoaderRendererProps {
-  shouldRenderLoader: boolean;
-}
+/** React 19 treats `inert` as a boolean attribute, while React 18 only renders it when it's a string. */
+const inertAttributeValue = (
+  Number(React.version.split(".")[0]) >= 19 ? true : ""
+) as boolean;
 
-function DelayedLoaderRenderer({
-  children,
-  shouldRenderLoader,
-}: React.PropsWithChildren<DelayedLoaderRendererProps>) {
-  const [showSpinner, setShowSpinner] = useState(shouldRenderLoader);
-  useEffect(() => {
-    if (!shouldRenderLoader) {
-      setShowSpinner(shouldRenderLoader);
-      return;
-    }
-
-    // only set a timeout when shouldRenderLoader is set to `true`
-    const timeout = setTimeout(() => {
-      setShowSpinner(shouldRenderLoader);
-    }, 250);
-
-    return () => clearTimeout(timeout);
-  }, [shouldRenderLoader]);
-
-  return !showSpinner ? (
-    <>{children}</>
-  ) : (
+function Loader() {
+  return (
     <div className="components-virtualized-property-grid-loader">
       <ProgressRadial indeterminate size={"large"} />
     </div>
   );
+}
+
+/** Returns `true` when loading takes longer than 250 ms. */
+function useDelayedLoader(isLoading: boolean) {
+  const [isLoaderShown, setIsLoaderShown] = useState(false);
+  useEffect(() => {
+    if (!isLoading) {
+      // The model is updated from an effect too, so hiding the loader here avoids briefly showing outdated data.
+      setIsLoaderShown(false);
+      return;
+    }
+
+    const timeout = setTimeout(() => setIsLoaderShown(true), 250);
+    return () => clearTimeout(timeout);
+  }, [isLoading]);
+  return isLoaderShown;
 }

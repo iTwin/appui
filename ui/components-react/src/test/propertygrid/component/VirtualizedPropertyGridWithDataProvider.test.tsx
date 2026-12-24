@@ -31,7 +31,7 @@ import type {
 import { PropertyDataChangeEvent } from "../../../components-react/propertygrid/PropertyDataProvider.js";
 import { SimplePropertyDataProvider } from "../../../components-react/propertygrid/SimplePropertyDataProvider.js";
 import { ResolvablePromise } from "../../test-helpers/misc.js";
-import TestUtils from "../../TestUtils.js";
+import TestUtils, { userEvent } from "../../TestUtils.js";
 import { useVirtualizedPropertyGridLayoutStorage } from "../../../components-react/propertygrid/component/VirtualizedPropertyGrid.js";
 import * as useElementsScrollStorageModule from "../../../components-react/common/UseElementsScrollStorage.js";
 
@@ -1303,6 +1303,207 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
     });
   });
 
+  describe("data reload", () => {
+    function createData(values: { [name: string]: string }): PropertyData {
+      return {
+        label: PropertyRecord.fromString("Item Label"),
+        categories: [{ name: "Group", label: "Group", expand: true }],
+        records: {
+          Group: Object.entries(values).map(([name, value]) =>
+            TestUtils.createPrimitiveStringProperty(name, value)
+          ),
+        },
+      };
+    }
+
+    function createDataProvider(data: PropertyData) {
+      return {
+        onDataChanged: new PropertyDataChangeEvent(),
+        getData: vi.fn<IPropertyDataProvider["getData"]>(async () => data),
+      };
+    }
+
+    function getLoader(container: HTMLElement) {
+      return container.querySelector(
+        ".components-virtualized-property-grid-loader"
+      );
+    }
+
+    /** Reloads data slowly enough for the loader to be displayed. */
+    async function reloadSlowly(
+      container: HTMLElement,
+      provider: ReturnType<typeof createDataProvider>,
+      data: PropertyData
+    ) {
+      const result = new ResolvablePromise<PropertyData>();
+      provider.getData.mockReturnValue(result);
+      act(() => provider.onDataChanged.raiseEvent());
+      await waitFor(() => expect(getLoader(container)).not.toBeNull());
+      await act(async () => result.resolve(data));
+      await waitFor(() => expect(getLoader(container)).toBeNull());
+    }
+
+    it("renders loader on top of the grid while data is reloaded", async () => {
+      const provider = createDataProvider(createData({ prop: "Value 1" }));
+      const { container, findByText } = render(
+        <VirtualizedPropertyGridWithDataProvider
+          {...defaultProps}
+          dataProvider={provider}
+        />
+      );
+      await findByText("Value 1");
+      const grid = container.querySelector(
+        ".components-virtualized-property-grid"
+      );
+
+      const result = new ResolvablePromise<PropertyData>();
+      provider.getData.mockReturnValue(result);
+      act(() => provider.onDataChanged.raiseEvent());
+      await waitFor(() => expect(getLoader(container)).not.toBeNull());
+      expect(
+        container.querySelector(".components-virtualized-property-grid")
+      ).toBe(grid);
+      expect(grid!.closest("[inert]")).not.toBeNull();
+
+      await act(async () => result.resolve(createData({ prop: "Value 2" })));
+      await findByText("Value 2");
+      expect(getLoader(container)).toBeNull();
+      expect(
+        container.querySelector(".components-virtualized-property-grid")
+      ).toBe(grid);
+      expect(grid!.closest("[inert]")).toBeNull();
+    });
+
+    it("keeps scroll position when data is reloaded", async () => {
+      const values = Object.fromEntries(
+        Array.from({ length: 100 }, (_, i) => [`prop${i}`, `Value ${i}`])
+      );
+      const provider = createDataProvider(createData(values));
+      const { container, findByText, getByText, queryByText } = render(
+        <VirtualizedPropertyGridWithDataProvider
+          {...defaultProps}
+          height={200}
+          dataProvider={provider}
+        />
+      );
+      await findByText("Group");
+
+      const scrollContainer = container.querySelector<HTMLElement>(
+        ".ReactWindow__VariableSizeList"
+      )!;
+      // jsdom doesn't do layout, so dimensions of the scroll container have to be set manually
+      Object.defineProperties(scrollContainer, {
+        clientHeight: { value: 200 },
+        scrollHeight: { value: 3000 },
+      });
+      scrollContainer.scrollTop = 1400;
+      fireEvent.scroll(scrollContainer);
+      await waitFor(() => expect(queryByText("Group")).toBeNull());
+      getByText("prop50");
+
+      await reloadSlowly(
+        container,
+        provider,
+        createData({ ...values, prop50: "Updated Value" })
+      );
+
+      expect(container.querySelector(".ReactWindow__VariableSizeList")).toBe(
+        scrollContainer
+      );
+      expect(scrollContainer.scrollTop).toEqual(1400);
+      expect(queryByText("Group")).toBeNull();
+      getByText("Updated Value");
+    });
+
+    it("keeps label and value columns ratio when data is reloaded", async () => {
+      const provider = createDataProvider(createData({ prop: "Value 1" }));
+      const { container, findByText, getByText } = render(
+        <VirtualizedPropertyGridWithDataProvider
+          {...defaultProps}
+          width={500}
+          dataProvider={provider}
+        />
+      );
+      await findByText("prop");
+      expect(getColumnsStyle(getByText("prop"))).toContain("25%");
+
+      await dragColumnSeparator(container, 50);
+      await waitFor(() =>
+        expect(getColumnsStyle(getByText("prop"))).toContain("35%")
+      );
+
+      await reloadSlowly(container, provider, createData({ prop: "Value 2" }));
+      expect(getColumnsStyle(getByText("prop"))).toContain("35%");
+    });
+
+    describe.each(["legacy", "new"] as const)(
+      "with %s editor system",
+      (editorSystem) => {
+        it("keeps scroll position when data is reloaded after a property is edited", async () => {
+          const values = Object.fromEntries(
+            Array.from({ length: 100 }, (_, i) => [`prop${i}`, `Value ${i}`])
+          );
+          const provider = createDataProvider(createData(values));
+          const reloadResult = new ResolvablePromise<PropertyData>();
+          const onPropertyUpdated = vi.fn(async () => {
+            provider.getData.mockReturnValue(reloadResult);
+            provider.onDataChanged.raiseEvent();
+            return true;
+          });
+          const {
+            container,
+            findByDisplayValue,
+            getByDisplayValue,
+            queryByText,
+          } = render(
+            <VirtualizedPropertyGridWithDataProvider
+              {...defaultProps}
+              height={200}
+              dataProvider={provider}
+              editorSystem={editorSystem}
+              isPropertyEditingEnabled={true}
+              alwaysShowEditor={() => true}
+              onPropertyUpdated={onPropertyUpdated}
+            />
+          );
+          await findByDisplayValue("Value 0");
+
+          const scrollContainer = container.querySelector<HTMLElement>(
+            ".ReactWindow__VariableSizeList"
+          )!;
+          // jsdom doesn't do layout, so dimensions of the scroll container have to be set manually
+          Object.defineProperties(scrollContainer, {
+            clientHeight: { value: 200 },
+            scrollHeight: { value: 3000 },
+          });
+          scrollContainer.scrollTop = 1400;
+          fireEvent.scroll(scrollContainer);
+          const editor = await findByDisplayValue("Value 50");
+
+          fireEvent.click(editor);
+          act(() => editor.focus());
+          fireEvent.change(editor, { target: { value: "Updated Value" } });
+          fireEvent.keyDown(editor, { key: "Enter" });
+          await waitFor(() => expect(onPropertyUpdated).toHaveBeenCalledOnce());
+          await waitFor(() => expect(getLoader(container)).not.toBeNull());
+          await act(async () =>
+            reloadResult.resolve(
+              createData({ ...values, prop50: "Updated Value" })
+            )
+          );
+          await waitFor(() => expect(getLoader(container)).toBeNull());
+
+          expect(
+            container.querySelector(".ReactWindow__VariableSizeList")
+          ).toBe(scrollContainer);
+          expect(scrollContainer.scrollTop).toEqual(1400);
+          expect(queryByText("Group")).toBeNull();
+          getByDisplayValue("Updated Value");
+        });
+      }
+    );
+  });
+
   describe("context menu", () => {
     it("calls onPropertyContextMenu callback when right clicked on a property", async () => {
       const callback = vi.fn();
@@ -2029,4 +2230,21 @@ async function waitForPropertyGridLoad(container: HTMLElement): Promise<void> {
     container.querySelector(".components-virtualized-property-grid-loader") ===
       null;
   });
+}
+
+function getColumnsStyle(propertyLabel: HTMLElement) {
+  return propertyLabel.closest<HTMLElement>("[role='presentation']")!.style
+    .gridTemplateColumns;
+}
+
+async function dragColumnSeparator(container: HTMLElement, distance: number) {
+  const separator = container.querySelector(".core-element-separator")!;
+  // pointer moves are throttled by 16 ms
+  await userEvent
+    .setup({ delay: 16 })
+    .pointer([
+      { target: separator, keys: "[MouseLeft>]", coords: { x: 100 } },
+      { coords: { x: 100 + distance } },
+      { keys: "[/MouseLeft]" },
+    ]);
 }

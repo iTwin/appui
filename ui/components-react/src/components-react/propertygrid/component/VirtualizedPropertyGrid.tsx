@@ -220,7 +220,8 @@ export const VirtualizedPropertyGrid: VirtualizedPropertyGridComponent = (
   return <VirtualizedPropertyGridImpl {...props} />;
 };
 
-class VirtualizedPropertyGridImpl extends React.Component<
+/** @internal */
+export class VirtualizedPropertyGridImpl extends React.Component<
   // eslint-disable-next-line @typescript-eslint/no-deprecated
   VirtualizedPropertyGridProps,
   VirtualizedPropertyGridState
@@ -256,6 +257,7 @@ class VirtualizedPropertyGridImpl extends React.Component<
       this.updateOrientation(this.props.width);
 
     if (this.props.model !== prevProps.model) {
+      this.removeObsoleteNodeHeights();
       if (this._listRef.current) this._listRef.current.resetAfterIndex(0);
     }
 
@@ -363,6 +365,21 @@ class VirtualizedPropertyGridImpl extends React.Component<
       () => this._listRef.current!.resetAfterIndex(index)
     );
   };
+
+  /** Removes heights of nodes that are no longer in the model, e.g. because reloaded data created nodes with new keys. */
+  private removeObsoleteNodeHeights() {
+    const keys = new Set(
+      this.props.model.getFlatGrid().map((node) => node.key)
+    );
+    if ([...this.state.dynamicNodeHeights.keys()].every((key) => keys.has(key)))
+      return;
+
+    this.setState((state) => ({
+      dynamicNodeHeights: new Map(
+        [...state.dynamicNodeHeights].filter(([key]) => keys.has(key))
+      ),
+    }));
+  }
 
   private _calculateNodeHeightByIndex = (index: number) => {
     const node = this.state.gridItems[index];
