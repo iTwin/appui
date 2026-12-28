@@ -1,5 +1,13 @@
 # Change Log - @itwin/imodel-components-react
 
+## 5.38.3
+
+### Patch Changes
+
+- Updated dependencies [c960699]
+  - @itwin/components-react@5.38.3
+  - @itwin/core-react@5.38.3
+
 ## 5.38.2
 
 ### Patch Changes

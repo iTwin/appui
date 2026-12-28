@@ -1,5 +1,12 @@
 # Change Log - @itwin/components-react
 
+## 5.38.3
+
+### Patch Changes
+
+- c960699: Fixed `VirtualizedPropertyGridWithDataProvider` losing its scroll position and label / value columns ratio when property data is reloaded, e.g. after a property is edited or another element is selected.
+  - @itwin/core-react@5.38.3
+
 ## 5.38.2
 
 ### Patch Changes
