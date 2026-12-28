@@ -213,6 +213,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
     });
 
     it("renders PropertyCategoryBlock as collapsed when it gets clicked", async () => {
+      const user = userEvent.setup();
       const component = render(
         <VirtualizedPropertyGridWithDataProvider {...defaultProps} />
       );
@@ -231,7 +232,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       expect(categoryBlocks.length, "Wrong amount of categories").toEqual(2);
       const categoryBlock = categoryBlocks[0];
 
-      fireEvent.click(categoryBlock);
+      await user.click(categoryBlock);
 
       await waitFor(() => {
         const categoryChild = container.querySelector(
@@ -242,6 +243,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
     });
 
     it("keeps the collapsed state of PropertyCategoryBlock when non-nested data is refreshed", async () => {
+      const user = userEvent.setup();
       const rootCategory1: PropertyCategory = {
         name: "RootCategory1",
         label: "Root1",
@@ -318,8 +320,8 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       expect(queryByText("rootCategory2Property")).toEqual(null);
       expect(queryByText("childCategory2Property")).toEqual(null);
 
-      fireEvent.click(getByText("Root1"));
-      fireEvent.click(getByText("Root2"));
+      await user.click(getByText("Root1"));
+      await user.click(getByText("Root2"));
 
       expect(queryByText("rootCategory1Property")).toEqual(null);
       expect(queryByText("childCategory1Property")).toEqual(null);
@@ -337,6 +339,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
     });
 
     it("keeps the collapsed state of PropertyCategoryBlock when nested data is refreshed", async () => {
+      const user = userEvent.setup();
       const rootCategory1: PropertyCategory = {
         name: "RootCategory1",
         label: "Root1",
@@ -411,8 +414,8 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       expect(queryByText("childCategory1Property")).toEqual(null);
       expect(getByText("childCategory2Property")).toBeTruthy();
 
-      fireEvent.click(getByText("Child1"));
-      fireEvent.click(getByText("Child2"));
+      await user.click(getByText("Child1"));
+      await user.click(getByText("Child2"));
 
       expect(getByText("childCategory1Property")).toBeTruthy();
       expect(queryByText("childCategory2Property")).toEqual(null);
@@ -715,6 +718,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       });
 
       it("updates node height on expansion", async () => {
+        const user = userEvent.setup();
         vi.spyOn(
           HTMLElement.prototype,
           "getBoundingClientRect"
@@ -738,13 +742,14 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
         ) as HTMLElement;
         expect(node.style.height).toEqual("42px");
 
-        fireEvent.click(category);
+        await user.click(category);
 
         component.getByText("Custom renderer");
         expect(node.style.height).toEqual("542px");
       });
 
       it("updates node height on collapse", async () => {
+        const user = userEvent.setup();
         vi.spyOn(
           HTMLElement.prototype,
           "getBoundingClientRect"
@@ -766,7 +771,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
         ) as HTMLElement;
         expect(node.style.height).toEqual("542px");
 
-        fireEvent.click(category);
+        await user.click(category);
         expect(node.style.height).toEqual("42px");
       });
     });
@@ -824,6 +829,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
 
   describe("property selection", () => {
     it("calls onPropertySelectionChanged when property gets clicked and selection is enabled", async () => {
+      const user = userEvent.setup();
       const onPropertySelectionChanged = vi.fn();
       const { container } = render(
         <VirtualizedPropertyGridWithDataProvider
@@ -847,12 +853,13 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       expect(clickableComponents.length).to.be.greaterThan(0);
 
       const clickableComponent = clickableComponents[0];
-      fireEvent.click(clickableComponent);
+      await user.click(clickableComponent);
 
       expect(onPropertySelectionChanged).toHaveBeenCalled();
     });
 
     it("deselects if clicked a 2nd time", async () => {
+      const user = userEvent.setup();
       const { container } = render(
         <VirtualizedPropertyGridWithDataProvider
           {...defaultProps}
@@ -875,13 +882,13 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       );
       expect(clickableComponents.length).to.be.greaterThan(0);
       const clickableComponent = clickableComponents[0];
-      fireEvent.click(clickableComponent);
+      await user.click(clickableComponent);
 
       expect(
         container.querySelectorAll(".components--selected").length
       ).toEqual(1);
 
-      fireEvent.click(clickableComponent);
+      await user.click(clickableComponent);
 
       expect(
         container.querySelectorAll(".components--selected").length
@@ -889,6 +896,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
     });
 
     it("does not call onPropertySelectionChanged when property gets clicked and selection is disabled", async () => {
+      const user = userEvent.setup();
       const onPropertySelectionChanged = vi.fn();
       const { container } = render(
         <VirtualizedPropertyGridWithDataProvider
@@ -911,12 +919,13 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       );
       expect(renderedRecords.length).to.be.greaterThan(0);
 
-      fireEvent.click(renderedRecords[0]);
+      await user.click(renderedRecords[0]);
 
       expect(onPropertySelectionChanged).not.toHaveBeenCalled();
     });
 
     it("calls onPropertySelectionChanged when property gets right clicked and right click selection is enabled", async () => {
+      const user = userEvent.setup();
       const onPropertySelectionChanged = vi.fn();
       const { container } = render(
         <VirtualizedPropertyGridWithDataProvider
@@ -938,12 +947,16 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       );
       expect(clickableComponents.length).to.be.greaterThan(0);
 
-      fireEvent.contextMenu(clickableComponents[0]);
+      await user.pointer({
+        keys: "[MouseRight]",
+        target: clickableComponents[0],
+      });
 
       expect(onPropertySelectionChanged).toHaveBeenCalled();
     });
 
     it("calls onPropertySelectionChanged once when property gets right clicked after left clicked and both left and right click selections are enabled", async () => {
+      const user = userEvent.setup();
       const onPropertySelectionChanged = vi.fn();
       const { container } = render(
         <VirtualizedPropertyGridWithDataProvider
@@ -967,13 +980,14 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
 
       const clickableComponent = clickableComponents[0];
 
-      fireEvent.click(clickableComponent);
-      fireEvent.contextMenu(clickableComponent);
+      await user.click(clickableComponent);
+      await user.pointer({ keys: "[MouseRight]", target: clickableComponent });
 
       expect(onPropertySelectionChanged).toHaveBeenCalledTimes(2);
     });
 
     it("does not deselect if right clicked a 2nd time", async () => {
+      const user = userEvent.setup();
       const { container } = render(
         <VirtualizedPropertyGridWithDataProvider
           {...defaultProps}
@@ -994,18 +1008,19 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       expect(clickableComponents.length).to.be.greaterThan(0);
       const clickableComponent = clickableComponents[0];
 
-      fireEvent.contextMenu(clickableComponent);
+      await user.pointer({ keys: "[MouseRight]", target: clickableComponent });
       expect(
         container.querySelectorAll(".components--selected").length
       ).toEqual(1);
 
-      fireEvent.contextMenu(clickableComponent);
+      await user.pointer({ keys: "[MouseRight]", target: clickableComponent });
       expect(
         container.querySelectorAll(".components--selected").length
       ).toEqual(1);
     });
 
     it("deselects if left clicked after right clicked", async () => {
+      const user = userEvent.setup();
       const { container } = render(
         <VirtualizedPropertyGridWithDataProvider
           {...defaultProps}
@@ -1026,18 +1041,19 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       expect(clickableComponents.length).to.be.greaterThan(0);
       const clickableComponent = clickableComponents[0];
 
-      fireEvent.contextMenu(clickableComponent);
+      await user.pointer({ keys: "[MouseRight]", target: clickableComponent });
       expect(
         container.querySelectorAll(".components--selected").length
       ).toEqual(1);
 
-      fireEvent.click(clickableComponent);
+      await user.click(clickableComponent);
       expect(
         container.querySelectorAll(".components--selected").length
       ).toEqual(0);
     });
 
     it("does not call onPropertySelectionChanged when property gets right clicked and selection is disabled", async () => {
+      const user = userEvent.setup();
       const onPropertySelectionChanged = vi.fn();
       const { container } = render(
         <VirtualizedPropertyGridWithDataProvider
@@ -1060,7 +1076,10 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       );
       expect(clickableComponents.length).to.be.greaterThan(0);
 
-      fireEvent.contextMenu(clickableComponents[0]);
+      await user.pointer({
+        keys: "[MouseRight]",
+        target: clickableComponents[0],
+      });
 
       expect(onPropertySelectionChanged).not.toHaveBeenCalled();
     });
@@ -1084,6 +1103,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
 
   describe("property editing", () => {
     it("starts editor on click & commits on Enter", async () => {
+      const user = userEvent.setup();
       const spy = vi.fn();
       const { container } = render(
         <VirtualizedPropertyGridWithDataProvider
@@ -1104,14 +1124,15 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       );
       expect(clickableComponents.length).to.be.greaterThan(0);
 
-      fireEvent.click(clickableComponents[0]);
+      await user.click(clickableComponents[0]);
 
       const cellEditors = container.querySelectorAll(
         "input.components-cell-editor"
       );
       expect(cellEditors.length).toEqual(1);
 
-      fireEvent.keyDown(cellEditors[0], { key: "Enter" });
+      await user.clear(cellEditors[0]);
+      await user.keyboard("new value{Enter}");
 
       await waitForPropertyGridLoad(container);
 
@@ -1119,6 +1140,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
     });
 
     it("does not start editor on click if not selected yet", async () => {
+      const user = userEvent.setup();
       const { container } = render(
         <VirtualizedPropertyGridWithDataProvider
           {...defaultProps}
@@ -1138,7 +1160,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       );
       expect(clickableComponents.length).to.be.greaterThan(0);
 
-      fireEvent.click(clickableComponents[0]);
+      await user.click(clickableComponents[0]);
 
       expect(
         container.querySelectorAll(".components-cell-editor").length
@@ -1146,6 +1168,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
     });
 
     it("starts editor on click if clicked before to select", async () => {
+      const user = userEvent.setup();
       const { container } = render(
         <VirtualizedPropertyGridWithDataProvider
           {...defaultProps}
@@ -1164,21 +1187,20 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
         ".components--clickable"
       );
       expect(clickableComponents.length).to.be.greaterThan(0);
-      fireEvent.click(clickableComponents[0]);
+      await user.click(clickableComponents[0]);
 
       expect(
         container.querySelectorAll(".components--selected").length
       ).toEqual(1);
 
-      fireEvent.click(clickableComponents[0]);
+      await user.click(clickableComponents[0]);
 
       const cellEditors = container.querySelectorAll(
         "input.components-cell-editor"
       );
       expect(cellEditors.length).toEqual(1);
 
-      const inputNode = cellEditors[0];
-      fireEvent.keyDown(inputNode, { key: "Escape" });
+      await user.keyboard("{Escape}");
 
       await waitForPropertyGridLoad(container);
 
@@ -1189,6 +1211,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
     });
 
     it("closes editor on data change", async () => {
+      const user = userEvent.setup();
       const { container } = render(
         <VirtualizedPropertyGridWithDataProvider
           {...defaultProps}
@@ -1207,7 +1230,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       );
       expect(clickableComponents.length).to.be.greaterThan(0);
 
-      fireEvent.click(clickableComponents[0]);
+      await user.click(clickableComponents[0]);
 
       const cellEditors = container.querySelectorAll(
         "input.components-cell-editor"
@@ -1224,6 +1247,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
     });
 
     it("resets always-shown editor when value update fails", async () => {
+      const user = userEvent.setup();
       const { container } = render(
         <VirtualizedPropertyGridWithDataProvider
           {...defaultProps}
@@ -1247,15 +1271,16 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       const initialValue = editor.value;
 
       // Start editing the always-shown editor and ensure it is focused.
-      fireEvent.click(editor);
+      await user.click(editor);
       const editingEditor = container.querySelector<HTMLInputElement>(
         "input.components-cell-editor"
       )!;
       editingEditor.focus();
       expect(document.activeElement).toEqual(editingEditor);
 
-      fireEvent.change(editingEditor, { target: { value: "changed value" } });
-      fireEvent.keyDown(editingEditor, { key: "Enter" });
+      await user.clear(editingEditor);
+      await user.keyboard("changed value");
+      await user.keyboard("{Enter}");
 
       // Cancel remounts the editor: value resets to initial and focus is dropped.
       await waitFor(() => {
@@ -1268,6 +1293,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
     });
 
     it("resets always-shown editor and removes focus on cancel", async () => {
+      const user = userEvent.setup();
       const { container } = render(
         <VirtualizedPropertyGridWithDataProvider
           {...defaultProps}
@@ -1288,15 +1314,16 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       const initialValue = editor.value;
 
       // Start editing the always-shown editor and ensure it is focused.
-      fireEvent.click(editor);
+      await user.click(editor);
       const editingEditor = container.querySelector<HTMLInputElement>(
         "input.components-cell-editor"
       )!;
       editingEditor.focus();
       expect(document.activeElement).toEqual(editingEditor);
 
-      fireEvent.change(editingEditor, { target: { value: "changed value" } });
-      fireEvent.keyDown(editingEditor, { key: "Escape" });
+      await user.clear(editingEditor);
+      await user.keyboard("changed value");
+      await user.keyboard("{Escape}");
 
       // Cancel remounts the editor: value resets to initial and focus is dropped.
       await waitFor(() => {
@@ -1455,10 +1482,9 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
           fireEvent.scroll(scrollContainer);
           const editor = await findByDisplayValue("Value 50");
 
-          fireEvent.click(editor);
-          act(() => editor.focus());
-          fireEvent.change(editor, { target: { value: "Updated Value" } });
-          fireEvent.keyDown(editor, { key: "Enter" });
+          const user = userEvent.setup();
+          await user.clear(editor);
+          await user.keyboard("Updated Value{Enter}");
           await waitFor(() => expect(onPropertyUpdated).toHaveBeenCalledOnce());
           await waitFor(() => expect(getLoader(container)).not.toBeNull());
           await act(async () =>
@@ -1481,6 +1507,7 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
 
   describe("context menu", () => {
     it("calls onPropertyContextMenu callback when right clicked on a property", async () => {
+      const user = userEvent.setup();
       const callback = vi.fn();
       const { container } = render(
         <VirtualizedPropertyGridWithDataProvider
@@ -1490,12 +1517,16 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
         />
       );
 
-      await waitFor(() => {
-        const clickableComponents = container.querySelectorAll(
+      const clickableComponents = await waitFor(() => {
+        const components = container.querySelectorAll(
           ".components-property-record--horizontal"
         );
-        expect(clickableComponents.length).to.be.greaterThan(0);
-        fireEvent.contextMenu(clickableComponents[0]);
+        expect(components.length).to.be.greaterThan(0);
+        return components;
+      });
+      await user.pointer({
+        keys: "[MouseRight]",
+        target: clickableComponents[0],
       });
 
       expect(callback).toHaveBeenCalledOnce();
