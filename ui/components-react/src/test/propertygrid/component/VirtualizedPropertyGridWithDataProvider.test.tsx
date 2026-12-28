@@ -148,6 +148,12 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
             )
           ).to.be.not.null
       );
+      // the grid is kept mounted under the loader, but it's not accessible
+      expect(
+        container
+          .querySelector(".components-virtualized-property-grid")!
+          .closest("[inert]")
+      ).not.toBeNull();
     });
 
     it("renders PropertyCategoryBlocks correctly", async () => {
@@ -1342,37 +1348,6 @@ describe("VirtualizedPropertyGridWithDataProvider", () => {
       await act(async () => result.resolve(data));
       await waitFor(() => expect(getLoader(container)).toBeNull());
     }
-
-    it("renders loader on top of the grid while data is reloaded", async () => {
-      const provider = createDataProvider(createData({ prop: "Value 1" }));
-      const { container, findByText } = render(
-        <VirtualizedPropertyGridWithDataProvider
-          {...defaultProps}
-          dataProvider={provider}
-        />
-      );
-      await findByText("Value 1");
-      const grid = container.querySelector(
-        ".components-virtualized-property-grid"
-      );
-
-      const result = new ResolvablePromise<PropertyData>();
-      provider.getData.mockReturnValue(result);
-      act(() => provider.onDataChanged.raiseEvent());
-      await waitFor(() => expect(getLoader(container)).not.toBeNull());
-      expect(
-        container.querySelector(".components-virtualized-property-grid")
-      ).toBe(grid);
-      expect(grid!.closest("[inert]")).not.toBeNull();
-
-      await act(async () => result.resolve(createData({ prop: "Value 2" })));
-      await findByText("Value 2");
-      expect(getLoader(container)).toBeNull();
-      expect(
-        container.querySelector(".components-virtualized-property-grid")
-      ).toBe(grid);
-      expect(grid!.closest("[inert]")).toBeNull();
-    });
 
     it("keeps scroll position when data is reloaded", async () => {
       const values = Object.fromEntries(

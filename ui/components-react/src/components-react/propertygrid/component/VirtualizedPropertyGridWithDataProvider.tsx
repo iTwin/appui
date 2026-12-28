@@ -116,7 +116,10 @@ export const VirtualizedPropertyGridWithDataProvider: VirtualizedPropertyGridWit
     return (
       <div className="components-virtualized-property-grid-with-data-provider">
         {/* Loader only covers the grid visually, so the grid is made inert to prevent keyboard and screen reader access to outdated data. */}
-        <div inert={isLoaderShown ? inertAttributeValue : undefined}>
+        <div
+          // @ts-expect-error - Supporting React 19 and 18
+          inert={isLoaderShown ? "true" : undefined}
+        >
           <VirtualizedPropertyGrid
             {...props}
             model={model}
@@ -129,11 +132,6 @@ export const VirtualizedPropertyGridWithDataProvider: VirtualizedPropertyGridWit
       </div>
     );
   };
-
-/** React 19 treats `inert` as a boolean attribute, while React 18 only renders it when it's a string. */
-const inertAttributeValue = (
-  Number(React.version.split(".")[0]) >= 19 ? true : ""
-) as boolean;
 
 function Loader() {
   return (

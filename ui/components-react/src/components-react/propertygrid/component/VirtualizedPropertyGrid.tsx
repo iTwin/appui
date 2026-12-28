@@ -220,8 +220,7 @@ export const VirtualizedPropertyGrid: VirtualizedPropertyGridComponent = (
   return <VirtualizedPropertyGridImpl {...props} />;
 };
 
-/** @internal */
-export class VirtualizedPropertyGridImpl extends React.Component<
+class VirtualizedPropertyGridImpl extends React.Component<
   // eslint-disable-next-line @typescript-eslint/no-deprecated
   VirtualizedPropertyGridProps,
   VirtualizedPropertyGridState
