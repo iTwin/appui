@@ -3527,7 +3527,7 @@ export interface PopupInfo {
     id: string;
     parent?: Document;
     // @deprecated (undocumented)
-    parentDocument: Document;
+    parentDocument?: Document;
     // (undocumented)
     pt: XAndY;
 }

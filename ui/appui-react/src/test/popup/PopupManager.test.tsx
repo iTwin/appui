@@ -774,4 +774,22 @@ describe("PopupManager", () => {
 
     getByText("Test Component xyz1");
   });
+
+  it("should render a popup that specifies only `parent`", () => {
+    const { getByText } = render(<PopupRenderer />);
+
+    act(() => {
+      PopupManager.addOrUpdatePopup({
+        id: "parent-only",
+        pt: { x: 0, y: 0 },
+        component: <div>Parent only popup</div>,
+        parent: document,
+      });
+    });
+
+    getByText("Parent only popup");
+    act(() => {
+      PopupManager.removePopup("parent-only");
+    });
+  });
 });

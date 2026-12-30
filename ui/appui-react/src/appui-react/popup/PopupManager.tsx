@@ -53,8 +53,8 @@ export interface PopupInfo {
   pt: XAndY;
   component: React.ReactNode;
   /** @deprecated in 4.11.0. Please use the optional `parent` property moving forward. */
-  parentDocument: Document;
-  /** will become standard once `parentDocument` is removed. */
+  parentDocument?: Document;
+  /** Document the popup is rendered in. Defaults to the document of the popup renderer. */
   parent?: Document;
 }
 

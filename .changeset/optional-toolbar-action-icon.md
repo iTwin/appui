@@ -2,4 +2,4 @@
 "@itwin/appui-react": patch
 ---
 
-Make the deprecated `ToolbarActionItem.icon` and `ContentProps.classId` properties optional, so items using `iconNode` and content using `content` no longer need placeholder values.
+Make the deprecated `ToolbarActionItem.icon`, `ContentProps.classId` and `PopupInfo.parentDocument` properties optional, so callers using `iconNode`, `content` and `parent` no longer need placeholder values.
