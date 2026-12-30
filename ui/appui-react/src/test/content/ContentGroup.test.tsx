@@ -33,6 +33,35 @@ describe("ContentGroup", () => {
     }
   }
 
+  it("serializes content with no classId", () => {
+    const contentProps: ContentProps = {
+      id: "myContent",
+      content: <div>Test</div>,
+    };
+    const contentGroup = new ContentGroup({
+      id: "testGroup",
+      layout: StandardContentLayouts.singleView,
+      contents: [contentProps],
+    });
+
+    expect(contentGroup.toJSON().contents).toEqual([contentProps]);
+  });
+
+  it("does not create a legacy control for content with no classId", () => {
+    const contentProps: ContentProps = {
+      id: "myContent",
+      content: <div>Test</div>,
+    };
+    const contentGroup = new ContentGroup({
+      id: "testGroup",
+      layout: StandardContentLayouts.singleView,
+      contents: [contentProps],
+    });
+
+    expect(contentGroup.getContentControl(contentProps, 0)).toBeUndefined();
+    expect(contentGroup.getContentNodes()).toEqual([contentProps.content]);
+  });
+
   it("ContentGroup.getContentControl should throw Error if content type is not Content or Viewport", () => {
     const contentProps: ContentProps = {
       id: "myContent",

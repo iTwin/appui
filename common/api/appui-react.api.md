@@ -1247,7 +1247,7 @@ export interface ContentProps {
     // @deprecated
     applicationData?: any;
     // @deprecated
-    classId: string | ConfigurableUiControlConstructor;
+    classId?: string | ConfigurableUiControlConstructor;
     content?: React_2.ReactNode;
     id: string;
     renderActiveStrip?: boolean | ConditionalValue<boolean | undefined>;
@@ -3527,7 +3527,7 @@ export interface PopupInfo {
     id: string;
     parent?: Document;
     // @deprecated (undocumented)
-    parentDocument: Document;
+    parentDocument?: Document;
     // (undocumented)
     pt: XAndY;
 }
@@ -4746,7 +4746,7 @@ export const TOOLBAR_OPACITY_DEFAULT = 0.5;
 export interface ToolbarActionItem extends CommonToolbarItem {
     readonly execute: () => void;
     // @deprecated
-    readonly icon: IconSpec;
+    readonly icon?: IconSpec;
     readonly label: string | ConditionalStringValue_2;
     readonly parentGroupItemId?: string;
 }

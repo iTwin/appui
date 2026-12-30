@@ -79,10 +79,10 @@ export interface CommonToolbarItem {
  */
 export interface ToolbarActionItem extends CommonToolbarItem {
   /** Name of icon WebFont entry or if specifying an imported SVG symbol use "webSvg:" prefix  to imported symbol Id.
-   * @deprecated in 4.16.0. Use {@link CommonToolbarItem.iconNode} instead and specify `undefined` for this property. This will be made optional in 5.0.0.
+   * @deprecated in 4.16.0. Use {@link CommonToolbarItem.iconNode} instead.
    */
   // eslint-disable-next-line @typescript-eslint/no-deprecated
-  readonly icon: IconSpec;
+  readonly icon?: IconSpec;
   /** label, shown as tool tip on a button or an item label in a group. */
   readonly label: string | ConditionalStringValue;
   /** function to run when the button is pressed. */
