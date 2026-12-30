@@ -28,10 +28,10 @@ export interface ContentProps {
   /** A unique id for the Content View within the group. */
   id: string;
   /** The class name or [[ConfigurableUiControlConstructor]] of the content control.
-   * @deprecated in 4.16.0. Use {@link ContentProps.content} instead and specify an empty string for this property. This will be made optional in 5.0.0.
+   * @deprecated in 4.16.0. Use {@link ContentProps.content} instead.
    */
   // eslint-disable-next-line @typescript-eslint/no-deprecated
-  classId: string | ConfigurableUiControlConstructor;
+  classId?: string | ConfigurableUiControlConstructor;
   /** Optional application data passed down to the content view.
    * @deprecated in 4.16.0. Use {@link ContentProps.content} instead.
    */
@@ -165,11 +165,12 @@ export class ContentGroup {
 
     contentGroupProps.contents.forEach((content, index) => {
       // eslint-disable-next-line @typescript-eslint/no-deprecated
-      if (typeof content.classId !== "string") {
-        const classId = InternalConfigurableUiManager.getConstructorClassId(
-          // eslint-disable-next-line @typescript-eslint/no-deprecated
-          content.classId
-        );
+      const controlConstructor = content.classId;
+      if (typeof controlConstructor === "function") {
+        const classId =
+          InternalConfigurableUiManager.getConstructorClassId(
+            controlConstructor
+          );
         // eslint-disable-next-line @typescript-eslint/no-deprecated
         if (classId !== undefined) content.classId = classId;
         else
@@ -222,31 +223,32 @@ export class ContentGroup {
 
     if (!this._contentControls.get(contentProps.id)) {
       let usedClassId: string = "";
+      const classId = contentProps.classId;
 
-      if (typeof contentProps.classId === "string") {
+      if (typeof classId === "string") {
         if (
           !this._contentControls.get(contentProps.id) &&
-          UiFramework.controls.isRegistered(contentProps.classId)
+          UiFramework.controls.isRegistered(classId)
         ) {
           contentControl = UiFramework.controls.create(
-            contentProps.classId,
+            classId,
             id,
             contentProps.applicationData,
             contentProps.id
           ) as ContentControl;
-          usedClassId = contentProps.classId;
+          usedClassId = classId;
         }
-      } else {
+      } else if (classId !== undefined) {
         const info = new ConfigurableCreateInfo(
-          contentProps.classId.name,
+          classId.name,
           id,
           contentProps.id
         );
-        contentControl = new contentProps.classId(
+        contentControl = new classId(
           info,
           contentProps.applicationData
         ) as ContentControl;
-        usedClassId = contentProps.classId.name;
+        usedClassId = classId.name;
       }
 
       if (contentControl) {
