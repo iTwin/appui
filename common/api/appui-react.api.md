@@ -1247,7 +1247,7 @@ export interface ContentProps {
     // @deprecated
     applicationData?: any;
     // @deprecated
-    classId: string | ConfigurableUiControlConstructor;
+    classId?: string | ConfigurableUiControlConstructor;
     content?: React_2.ReactNode;
     id: string;
     renderActiveStrip?: boolean | ConditionalValue<boolean | undefined>;
