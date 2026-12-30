@@ -4,7 +4,11 @@
  *--------------------------------------------------------------------------------------------*/
 import * as React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { Toolbar, ToolbarItemUtilities } from "../../appui-react.js";
+import {
+  Toolbar,
+  type ToolbarActionItem,
+  ToolbarItemUtilities,
+} from "../../appui-react.js";
 import { childStructure } from "../TestUtils.js";
 import { SvgPlaceholder } from "@itwin/itwinui-icons-react";
 import { BadgeType } from "@itwin/core-react";
@@ -178,6 +182,23 @@ describe("<Toolbar />", () => {
     expect(screen.getByRole("menuitem", { name: "Item 2" })).to.satisfy(
       childStructure(".uifw-toolbar-group-badge .core-badge-deprecatedBadge")
     );
+  });
+
+  it("should render an action with only `iconNode`", () => {
+    const execute = vi.fn();
+    const item: ToolbarActionItem = {
+      id: "item1",
+      itemPriority: 0,
+      label: "Item 1",
+      iconNode: <SvgPlaceholder data-testid="action-icon" />,
+      execute,
+    };
+
+    render(<Toolbar items={[item]} />);
+    const button = screen.getByRole("button", { name: "Item 1" });
+    expect(button.contains(screen.getByTestId("action-icon"))).to.be.true;
+    fireEvent.click(button);
+    expect(execute).toHaveBeenCalledOnce();
   });
 
   it("should prefer `iconNode` property over `icon`", () => {

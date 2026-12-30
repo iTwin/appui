@@ -4746,7 +4746,7 @@ export const TOOLBAR_OPACITY_DEFAULT = 0.5;
 export interface ToolbarActionItem extends CommonToolbarItem {
     readonly execute: () => void;
     // @deprecated
-    readonly icon: IconSpec;
+    readonly icon?: IconSpec;
     readonly label: string | ConditionalStringValue_2;
     readonly parentGroupItemId?: string;
 }
